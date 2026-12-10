@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">S File Project</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#145432"/><stop offset="1" stop-color="#228b4d"/></linearGradient></defs>
+<rect x="18" y="18" width="476" height="476" rx="136" fill="url(#g)"/>
+<path d="M347 158c-25-29-58-44-101-44-58 0-101 34-101 84 0 43 29 66 88 82l29 8c34 10 47 18 47 35 0 20-20 34-52 34-37 0-64-17-84-43l-54 49c28 40 76 63 137 63 78 0 132-39 132-104 0-45-27-73-91-91l-31-9c-32-9-43-17-43-31 0-17 16-29 41-29 28 0 50 10 69 31z" fill="#d1e95c"/>
+<circle cx="380" cy="134" r="25" fill="#fff" opacity=".93"/>
+</svg>

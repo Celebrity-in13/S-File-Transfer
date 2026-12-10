@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#176c3a">
+  <title>S File Project | Admin</title><link rel="icon" href="./assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+</head>
+<body class="admin-page">
+  <section id="adminLogin" class="gate-screen admin-gate" aria-labelledby="adminLoginTitle">
+    <div class="gate-card">
+      <div class="gate-emblem"><img src="./assets/logo.svg" alt=""></div><p class="eyebrow">ADMINISTRATOR ACCESS</p><h1 id="adminLoginTitle">Welcome back.</h1><p class="muted">Sign in to manage the portal and file library.</p>
+      <form id="adminLoginForm" class="stack-form"><label for="adminId">Admin ID</label><input id="adminId" autocomplete="username" placeholder="Enter your admin ID" required><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="btn primary full" type="submit">Sign in <span aria-hidden="true">→</span></button><p id="adminLoginError" class="form-error" role="alert"></p></form>
+      <p class="tiny">S File Project · Administration</p>
+    </div>
+  </section>
+
+  <main id="adminApp" class="admin-shell hidden">
+    <aside class="sidebar">
+      <a class="side-brand" href="./admin.html"><img id="adminLogo" src="./assets/logo.svg" alt=""><span><strong>S File Project</strong><small>Control room</small></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Admin sections">
+        <button class="nav-item active" data-tab="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-tab="history"><span>▤</span> File history</button>
+        <button class="nav-item" data-tab="access"><span>⌑</span> Access key</button>
+        <button class="nav-item" data-tab="settings"><span>⚙</span> Portal settings</button>
+        <button class="nav-item" data-tab="fields"><span>＋</span> Upload form</button>
+        <button class="nav-item" data-tab="activity"><span>⌁</span> Device & IP log</button>
+      </nav>
+      <div class="sidebar-bottom"><a href="./" class="open-portal-link"><span>↗</span> Open user portal</a><button id="adminLogout" class="btn sidebar-logout" type="button">Sign out</button><p class="sidebar-credit">Made By Sudip Biswas (TS Person)</p></div>
+    </aside>
+
+    <section class="admin-content">
+      <header class="admin-header"><div><p class="eyebrow">S FILE PROJECT / <span id="adminSectionCrumb">OVERVIEW</span></p><h1 id="adminPageTitle">Overview</h1></div><div class="header-actions"><span id="lastUpdated" class="muted small">Not refreshed yet</span><button id="adminRefresh" class="btn outline" type="button"><span aria-hidden="true">↻</span> Refresh</button></div></header>
+      <div id="adminNotice" class="admin-notice hidden" role="status"></div>
+
+      <section id="tab-overview" class="admin-tab">
+        <div class="admin-welcome"><div><p class="eyebrow">YOUR PORTAL AT A GLANCE</p><h2>Good to see you.</h2><p class="muted">Manage uploads, access and storage from one place.</p></div><span id="portalStatusBadge" class="status-badge"><i></i> Portal active</span></div>
+        <div class="admin-stats">
+          <article class="admin-stat stat-green"><span class="stat-label">Files in library</span><strong id="aTotalFiles">0</strong><small>Across all senders</small></article>
+          <article class="admin-stat stat-yellow"><span class="stat-label">Storage used</span><strong id="aStorageUsed">0 B</strong><small id="aStorageObjects">0 stored objects</small></article>
+          <article class="admin-stat stat-white"><span class="stat-label">Received today</span><strong id="aToday">0</strong><small>Based on your local date</small></article>
+          <article class="admin-stat stat-white"><span class="stat-label">Access</span><strong id="aPortalState">Active</strong><small id="aAccessNote">Shared access key enabled</small></article>
+        </div>
+        <div class="admin-grid-two">
+          <section class="panel storage-panel"><div class="panel-heading"><div><p class="eyebrow">LIVE STORAGE DETAILS</p><h2>Storage overview</h2><p class="muted small">Current file usage, updated from stored objects.</p></div><span class="live-tag"><i></i> Live</span></div><div class="storage-big"><strong id="storageUsedBig">0 B</strong><span>used across storage buckets</span></div><div class="storage-meter"><span id="storageMeterBar"></span></div><div class="storage-breakdown"><div><span>Configured capacity</span><strong id="storageCapacity">—</strong></div><div><span>Estimated available</span><strong id="storageAvailable">—</strong></div><div><span>File objects</span><strong id="storageFileCount">0</strong></div></div><div id="storageBuckets" class="storage-buckets" aria-live="polite"></div><p class="storage-footnote">Capacity is the reference limit you set in Portal Settings. The usage figure is read from the storage service.</p></section>
+          <section class="panel quick-panel"><div class="panel-heading"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Keep things moving</h2></div><span class="quick-spark">✳</span></div><button class="quick-action" data-goto="history"><span class="quick-icon">▤</span><span><strong>Review file history</strong><small>Search, preview or remove uploads</small></span><span class="quick-arrow">→</span></button><button class="quick-action" data-goto="settings"><span class="quick-icon yellow-icon">⚙</span><span><strong>Adjust transfer limits</strong><small>Control file and batch size</small></span><span class="quick-arrow">→</span></button><button class="quick-action" data-goto="access"><span class="quick-icon">⌑</span><span><strong>Update the access key</strong><small>Change the shared portal password</small></span><span class="quick-arrow">→</span></button></section>
+        </div>
+        <section class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">LATEST ARRIVALS</p><h2>Recent uploads</h2></div><button class="btn pale" data-goto="history" type="button">View all files <span aria-hidden="true">→</span></button></div><div id="recentTable" class="table-wrap"></div></section>
+      </section>
+
+      <section id="tab-history" class="admin-tab hidden">
+        <section class="panel history-panel"><div class="panel-heading history-heading"><div><p class="eyebrow">COMPLETE RECORD</p><h2>File history</h2><p class="muted small">Preview files and review sender, device, time and network details.</p></div><div class="inline-actions"><button id="metadataBackupBtn" class="btn outline" type="button">Export history</button><button id="fullBackupBtn" class="btn primary" type="button">Download full backup</button></div></div>
+          <div class="history-filters"><label class="search-box"><span aria-hidden="true">⌕</span><input id="historySearch" type="search" placeholder="Search name, sender or note…" aria-label="Search file history"></label><label class="date-filter"><span>From</span><input id="dateFrom" type="date" aria-label="From date"></label><label class="date-filter"><span>To</span><input id="dateTo" type="date" aria-label="To date"></label><select id="historyType" aria-label="Filter by file type"><option value="">All types</option><option value="image">Images</option><option value="pdf">PDF</option><option value="spreadsheet">Spreadsheets</option><option value="document">Documents</option><option value="other">Other files</option></select><button id="historyReset" class="btn pale" type="button">Reset</button></div>
+          <div class="table-wrap"><table class="data-table history-table"><thead><tr><th>File</th><th>Sender & note</th><th>Size</th><th>Device</th><th>Network</th><th>Date & time</th><th>Action</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="table-footer"><span id="historyCount">0 files</span><div><button id="historyPrev" class="btn pale small-btn" type="button">← Previous</button><button id="historyNext" class="btn pale small-btn" type="button">Next →</button></div></div>
+        </section>
+        <div class="danger-zone"><div><strong>Clear the shared library</strong><p class="muted small">Permanently remove every shared file and its stored binary. This action cannot be undone.</p></div><button id="clearFilesBtn" class="btn danger" type="button">Clear all files</button></div>
+      </section>
+
+      <section id="tab-access" class="admin-tab hidden">
+        <section class="panel form-panel access-panel"><div class="panel-heading"><div><p class="eyebrow">SHARED PORTAL ACCESS</p><h2>Change the access key</h2><p class="muted small">Everyone uses this key to open the user portal. A change takes effect for new sign-ins immediately.</p></div><span class="panel-bubble">⌑</span></div>
+          <form id="accessForm" class="settings-grid"><div class="field"><label for="newPortalPassword">New access key</label><input id="newPortalPassword" type="password" minlength="10" autocomplete="new-password" placeholder="At least 10 characters" required><small class="muted">Use a unique phrase that is easy to share privately.</small></div><div class="field"><label for="confirmPortalPassword">Confirm new access key</label><input id="confirmPortalPassword" type="password" minlength="10" autocomplete="new-password" placeholder="Enter it again" required></div><div class="form-actions"><button class="btn primary" type="submit">Update access key</button><p id="accessMessage" class="inline-status" role="status"></p></div></form>
+        </section>
+        <aside class="info-callout"><span>ⓘ</span><p><strong>Shared sign-in</strong><br>All visitors use the same access key. Their entered name and upload details appear on each file. Keep the key private and change it whenever access should be reset.</p></aside>
+      </section>
+
+      <section id="tab-settings" class="admin-tab hidden">
+        <section class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">PORTAL CONFIGURATION</p><h2>Transfer limits & appearance</h2><p class="muted small">Changes apply to new uploads and show up in the user portal live.</p></div><span class="panel-bubble">⚙</span></div>
+          <form id="settingsForm" class="settings-grid">
+            <div class="field"><label for="maxFileMb">Maximum size per file (MB)</label><input id="maxFileMb" type="number" min="1" max="2048" required></div>
+            <div class="field"><label for="maxFiles">Maximum files in one upload</label><input id="maxFiles" type="number" min="1" max="100" required></div>
+            <div class="field"><label for="maxTotalMb">Maximum total size per upload (MB)</label><input id="maxTotalMb" type="number" min="1" max="8192" required></div>
+            <div class="field"><label for="storageCapacityMb">Storage capacity reference (MB)</label><input id="storageCapacityMb" type="number" min="1" max="1048576" required><small class="muted">Enter your plan or bucket capacity; actual bytes used are measured live.</small></div>
+            <div class="field field-wide"><label for="allowedTypes">Allowed extensions</label><input id="allowedTypes" placeholder="Leave * to allow any file type"><small class="muted">Comma separated, such as pdf, xlsx, jpg. Use * to allow all types.</small></div>
+            <div class="field"><label for="portalEnabled">Portal availability</label><select id="portalEnabled"><option value="true">Available</option><option value="false">Temporarily paused</option></select></div>
+            <div class="field"><label for="logoFile">Upload portal logo</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><small class="muted">PNG, JPG, WebP or SVG; up to 5 MB.</small></div>
+            <div class="field field-wide"><label for="logoUrl">Logo image URL (optional)</label><input id="logoUrl" type="url" placeholder="https://…"><small class="muted">Use a direct image URL, or upload a logo above.</small></div>
+            <div class="form-actions"><button class="btn primary" type="submit">Save portal settings</button><p id="settingsMessage" class="inline-status" role="status"></p></div>
+          </form>
+        </section>
+      </section>
+
+      <section id="tab-fields" class="admin-tab hidden">
+        <section class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">CUSTOM UPLOAD FORM</p><h2>Additional information</h2><p class="muted small">Add fields that help explain why a file was shared. Fields are optional unless you mark them required.</p></div><span class="panel-bubble">＋</span></div>
+          <form id="fieldForm" class="field-create-form"><div class="field"><label for="newFieldLabel">Field label</label><input id="newFieldLabel" maxlength="60" placeholder="For example: Department" required></div><div class="field"><label for="newFieldType">Answer type</label><select id="newFieldType"><option value="text">Short text</option><option value="textarea">Long text</option><option value="date">Date</option></select></div><label class="checkline"><input id="newFieldRequired" type="checkbox"><span>Required</span></label><button class="btn primary" type="submit">Add field <span aria-hidden="true">＋</span></button></form>
+          <div id="customFieldList" class="custom-field-list"></div>
+        </section>
+      </section>
+
+      <section id="tab-activity" class="admin-tab hidden">
+        <section class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">ADMIN AUDIT TRAIL</p><h2>Device & IP log</h2><p class="muted small">Network addresses are collected by the server when a transfer is recorded. Device model details depend on what the browser shares.</p></div><span class="panel-bubble">⌁</span></div><div id="activityTable" class="table-wrap"></div></section>
+        <aside class="info-callout"><span>ⓘ</span><p><strong>Browser privacy limits</strong><br>Websites cannot read a device's MAC address or IMEI. The portal records browser, operating system and a device model when the browser provides one.</p></aside>
+      </section>
+      <footer class="admin-footer">Made By Sudip Biswas (TS Person)</footer>
+    </section>
+  </main>
+
+  <dialog id="adminPreviewDialog" class="preview-dialog"><div class="dialog-head"><div><span class="eyebrow">FILE PREVIEW</span><strong id="adminPreviewTitle">Preview</strong><p id="adminPreviewMeta" class="muted small"></p></div><button id="closeAdminPreview" class="icon-btn close-preview" type="button" aria-label="Close preview">×</button></div><div id="adminPreviewBody" class="preview-body"></div><div class="dialog-actions"><button id="adminPreviewDownload" class="btn primary" type="button">Download file</button></div></dialog>
+  <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite" aria-busy="true"><div class="loading-card"><div class="loader-ring"></div><p id="loadingLabel">Loading your dashboard…</p><div class="loading-track"><span id="loadingBar"></span></div><strong id="loadingPercent">0%</strong></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
