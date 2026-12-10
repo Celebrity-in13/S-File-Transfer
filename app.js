@@ -97,7 +97,7 @@ $("gateForm").addEventListener("submit",async e=>{
   const password=$("gatePassword").value;
   try{
     // The shared portal account is created once in Supabase Auth.
-    const {error}=await supabase.auth.signInWithPassword({email:"portal@sfileproject.com",password});
+    const {error}=await supabase.auth.signInWithPassword({email:"sudip@celebrity.com",password});
     if(error)throw error;
     const profile=await getProfile();if(profile?.role!=="portal"&&profile?.role!=="admin"){await supabase.auth.signOut();throw new Error("This account is not enabled for the user portal.");}
     await showPortal();
