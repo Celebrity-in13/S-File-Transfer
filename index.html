@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087443">
+  <meta name="description" content="S File Project — secure, fast file transfer portal.">
+  <title>S File Project | Secure File Transfer</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <section id="gate" class="gate-screen">
+      <div class="gate-card">
+        <img id="gateLogo" class="brand-logo" src="./assets/logo.svg" alt="S File Project">
+        <p class="eyebrow">SECURE FILE SHARING</p>
+        <h1>S File Project</h1>
+        <p class="muted">Enter the shared access password to open the transfer portal.</p>
+        <form id="gateForm">
+          <label for="gatePassword">Portal password</label>
+          <input id="gatePassword" type="password" autocomplete="current-password" placeholder="Enter access password" required>
+          <button class="btn primary full" type="submit">Unlock Portal</button>
+          <p id="gateError" class="error" role="alert"></p>
+        </form>
+        <p class="tiny">Made By Sudip Biswas (TS Person)</p>
+      </div>
+    </section>
+
+    <main id="portal" class="hidden">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="S File Project home">
+          <img id="brandLogo" src="./assets/logo.svg" alt="">
+          <span><strong>S File Project</strong><small>Secure File Transfer</small></span>
+        </a>
+        <div class="top-actions">
+          <button id="installBtn" class="btn subtle hidden" type="button">Install App</button>
+          <button id="refreshBtn" class="icon-btn" type="button" title="Refresh files" aria-label="Refresh files">↻</button>
+          <button id="logoutBtn" class="btn outline" type="button">Lock Portal</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">SHARE FILES FROM ANYWHERE</p>
+          <h1>File Transfer Portal</h1>
+          <p class="muted">Upload documents, images and other files. Find and download shared files instantly.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="fileCount">0</strong><span>Available files</span></div>
+          <div class="stat"><strong id="storageLimit">—</strong><span>Per-file limit</span></div>
+        </div>
+      </section>
+
+      <section class="upload-panel panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CONTRIBUTE</p><h2>Upload files</h2></div>
+          <span class="secure-pill">● Secure upload</span>
+        </div>
+        <form id="uploadForm">
+          <div class="form-grid">
+            <div class="field"><label for="senderName">Your name <b>*</b></label><input id="senderName" maxlength="80" placeholder="Enter your name" required></div>
+            <div class="field"><label for="description">Description <b>*</b></label><input id="description" maxlength="240" placeholder="Why are you sharing these files?" required></div>
+          </div>
+          <div id="customFields" class="form-grid"></div>
+          <label class="dropzone" for="fileInput" id="dropzone">
+            <span class="upload-icon">↑</span><strong>Choose files or drop them here</strong>
+            <span class="muted small">Multiple files supported • File types depend on admin settings</span>
+            <span id="selectedFiles" class="selected-files">No files selected</span>
+          </label>
+          <input id="fileInput" type="file" multiple hidden>
+          <div class="upload-bottom">
+            <span id="uploadHint" class="muted small">Select one or more files to begin.</span>
+            <button class="btn primary" id="uploadBtn" type="submit">Upload Files</button>
+          </div>
+          <div id="progressWrap" class="progress-wrap hidden">
+            <div class="progress-label"><span id="progressText">Preparing upload…</span><strong id="progressPercent">0%</strong></div>
+            <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+          </div>
+          <p id="uploadMessage" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="files-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">SHARED LIBRARY</p><h2>All Files</h2><p class="muted small">Files shared by everyone appear here.</p></div>
+          <div class="list-actions">
+            <input id="searchInput" class="search-input" type="search" placeholder="Search files, people or description…">
+            <select id="typeFilter" aria-label="Filter by file type"><option value="">All file types</option><option value="image">Images</option><option value="pdf">PDF</option><option value="spreadsheet">Spreadsheets</option><option value="document">Documents</option><option value="other">Other</option></select>
+            <select id="sortFilter" aria-label="Sort files"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option></select>
+          </div>
+        </div>
+        <div id="fileGrid" class="file-grid"></div>
+        <div id="emptyState" class="empty-state hidden"><div class="empty-icon">▤</div><h3>No files found</h3><p class="muted">Try another search or upload the first file.</p></div>
+      </section>
+      <footer class="footer">Made By Sudip Biswas (TS Person) <span>•</span> S File Project</footer>
+    </main>
+  </div>
+
+  <dialog id="previewDialog" class="preview-dialog">
+    <div class="dialog-head"><div><strong id="previewTitle">File preview</strong><p id="previewMeta" class="muted small"></p></div><button class="icon-btn" id="closePreview" aria-label="Close preview">×</button></div>
+    <div id="previewBody" class="preview-body"></div>
+    <div class="dialog-actions"><button id="previewDownload" class="btn primary">Download</button></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
