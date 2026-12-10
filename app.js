@@ -101,7 +101,14 @@ $("gateForm").addEventListener("submit",async e=>{
     if(error)throw error;
     const profile=await getProfile();if(profile?.role!=="portal"&&profile?.role!=="admin"){await supabase.auth.signOut();throw new Error("This account is not enabled for the user portal.");}
     await showPortal();
-  }catch(err){$("gateError").textContent=err.message||"Unable to unlock portal.";}
+  }
+
+   catch(err){
+  console.error("PORTAL LOGIN ERROR:", err);
+  $("gateError").textContent =
+    `${err.code || err.name}: ${err.message}`;
+}
+   
 });
 $("logoutBtn").onclick=async()=>{await supabase.auth.signOut();location.reload();};
 $("refreshBtn").onclick=async()=>{try{await loadFiles();await loadSettings();toast("File list refreshed.");}catch(e){toast(e.message);}};
