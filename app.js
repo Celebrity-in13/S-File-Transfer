@@ -3,7 +3,8 @@
   'use strict';
 
   // Paste the deployed Web App /exec endpoint here once. Users never see or enter it.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxL_aeznORlmUUjVeuneVeuaeoj_7kCSUYk4aRyC9Z6YEpc2F15E4YuwJh_dzEGCqlB5Q/exec';
+  const API_URL = 'PASTE_DEPLOYED_WEB_APP_EXEC_URL_HERE';
+  const PORTAL_MODE = document.body.dataset.portal || 'user';
   const MAX_UPLOAD_BYTES = 6 * 1024 * 1024;
   const SESSION_KEY = 'sfp_session_v2';
   const PENDING_KEY = 'sfp_pending_login_v2';
@@ -148,12 +149,14 @@
     button.disabled = true; button.textContent = 'Checking…';
     try {
       const email = $('loginEmail').value.trim().toLowerCase();
-      const result = await apiCall({ action: 'loginStart', email, password: $('loginPassword').value }, 45000);
+      const result = await apiCall({ action: 'loginStart', email, password: $('loginPassword').value, portal: PORTAL_MODE }, 45000);
       $('loginPassword').value = '';
       if (result.admin) {
+        if (PORTAL_MODE !== 'admin') throw new Error('Administrator account detected. Please use the Admin Portal URL.');
         storeSession(result.token, result.email, 'ADMIN'); clearPending();
         toast('Administrator signed in.'); await enterAdmin();
       } else if (result.pendingApproval) {
+        if (PORTAL_MODE !== 'user') throw new Error('User accounts must sign in through the User File Transfer Portal.');
         savePending(result.requestId, result.email);
         showApproval(result.email, 'Your login request is now visible in the Admin Panel. Ask the administrator to approve it and share the six-digit passcode.');
         toast('Login request submitted.');
@@ -170,6 +173,7 @@
     const otp = $('otpInput').value.trim();
     const button = $('otpSubmit'); button.disabled = true; button.textContent = 'Verifying…';
     try {
+      if (PORTAL_MODE !== 'user') throw new Error('OTP verification is available only in the User Portal.');
       const result = await apiCall({ action: 'verifyOtp', requestId: state.requestId, otp }, 45000);
       clearPending(); storeSession(result.token, result.email, 'USER');
       toast('Access approved. Welcome.'); await enterFilePortal();
@@ -605,11 +609,13 @@
     if (state.token && navigator.onLine) {
       try {
         await apiCall({ action: 'ping' }, 25000);
-        if (state.role === 'ADMIN') await enterAdmin(); else await enterFilePortal();
+        if (state.role === 'ADMIN' && PORTAL_MODE === 'admin') await enterAdmin();
+        else if (state.role === 'USER' && PORTAL_MODE === 'user') await enterFilePortal();
+        else { clearSession(); showLogin(); toast(PORTAL_MODE === 'admin' ? 'Use an administrator account on this portal.' : 'Use the User File Transfer Portal with a user account.', true); }
         return;
       } catch (_) { clearSession(); }
     }
-    if (state.requestId) showApproval(state.pendingEmail, 'Your login request is waiting for administrator approval. Enter the six-digit passcode after it is provided.');
+    if (state.requestId && PORTAL_MODE === 'user') showApproval(state.pendingEmail, 'Your login request is waiting for administrator approval. Enter the six-digit passcode after it is provided.');
     else showLogin();
   }
   boot();
