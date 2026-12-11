@@ -1,4 +1,4 @@
-const CACHE_NAME = 's-file-project-shell-v3';
+const CACHE_NAME = 's-file-project-shell-v4';
 const APP_SHELL = [
   './', './index.html', './admin.html', './styles.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ];
