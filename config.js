@@ -5,8 +5,8 @@
  * key, database password, or Supabase personal access token in this file.
  */
 window.S_FILE_CONFIG = {
-  supabaseUrl: "PASTE_YOUR_PROJECT_URL_HERE",
-  supabaseAnonKey: "PASTE_YOUR_PUBLISHABLE_OR_ANON_KEY_HERE",
+  supabaseUrl: "https://ymgccequrfretczxxfvx.supabase.co",
+  supabaseAnonKey: "sb_publishable_z8SOpU7N068z0prULjWyVA_Hqfjnfqc",
   functionName: "s-file-api",
   appName: "S File Project"
 };
