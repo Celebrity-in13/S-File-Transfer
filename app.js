@@ -475,13 +475,11 @@
   function setupPWA() {
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", async () => {
-        try {
-          const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
-          await registration.update();
-        } catch (error) {
-          console.warn("S File Project service worker registration failed:", error);
-        }
-      });
+      try {
+        const registration = await navigator.serviceWorker.register("./sw.js?v=login-recovery-v4", { updateViaCache: "none" });
+        await registration.update();
+      } catch (error) { console.warn("S File Project service worker update failed:", error); }
+    });
     }
   }
 

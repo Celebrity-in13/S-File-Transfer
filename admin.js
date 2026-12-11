@@ -12,6 +12,25 @@
   const $ = (id) => document.getElementById(id);
   const state = { client: null, session: null, files: [], keys: [], busy: false, adminHasMore: false };
 
+  const networkState = { lastError: "" };
+
+  // Bound every Supabase request so the Sign In button cannot stay disabled forever.
+  async function fetchWithTimeout(input, init = {}, timeoutMs = 20000) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await window.fetch(input, { ...init, signal: controller.signal });
+    } catch (error) {
+      const message = error?.name === "AbortError"
+        ? `Supabase did not respond within ${Math.round(timeoutMs / 1000)} seconds. Please retry.`
+        : `Could not reach Supabase (${error?.message || "network error"}). Check the project URL, internet connection and Edge Function CORS settings.`;
+      networkState.lastError = message;
+      throw new TypeError(message);
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
   function configReady() {
     return API_URL.startsWith("https://") && ANON_KEY && !String(cfg.supabaseUrl || "").includes("PASTE_") && !ANON_KEY.includes("PASTE_");
   }
@@ -71,15 +90,17 @@
   }
 
   async function api(action, data = {}) {
+    if (!state.client) throw new Error("Supabase client is not initialized. Check config.js and refresh this page.");
     const sessionResult = await state.client.auth.getSession();
+    if (sessionResult.error) throw new Error(sessionResult.error.message || "Could not read the sign-in session.");
     const accessToken = sessionResult.data?.session?.access_token || state.session?.access_token;
-    const response = await fetch(API_URL, {
+    const response = await fetchWithTimeout(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: `Bearer ${accessToken || ""}` },
       body: JSON.stringify({ action, ...data })
-    });
+    }, 20000);
     let result;
-    try { result = await response.json(); } catch { throw new Error("The server returned an unreadable response."); }
+    try { result = await response.json(); } catch { throw new Error(`The server returned an unreadable response (HTTP ${response.status}).`); }
     if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
     return result;
   }
@@ -529,29 +550,67 @@
 
   async function signIn(event) {
     event.preventDefault();
-    $("loginError").textContent = "";
+    const button = $("adminLoginBtn");
+    const errorBox = $("loginError");
+    const originalButtonMarkup = button.innerHTML;
+    errorBox.textContent = "";
+    networkState.lastError = "";
+
     if (!configReady()) {
-      $("loginError").textContent = "Setup incomplete. Add the project URL and public key in config.js first.";
+      errorBox.textContent = "Setup incomplete. Check config.js: it must define window.S_FILE_CONFIG as a normal JavaScript object.";
+      button.hidden = false;
+      button.disabled = false;
       return;
     }
-    $("adminLoginBtn").disabled = true;
+    if (!state.client) {
+      errorBox.textContent = "Supabase client is not initialized. Check that the Supabase JS library loaded, then refresh.";
+      button.hidden = false;
+      button.disabled = false;
+      return;
+    }
+
+    button.hidden = false;
+    button.style.display = "inline-flex";
+    button.style.visibility = "visible";
+    button.style.opacity = "1";
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    button.textContent = "Signing in…";
+
     try {
       const { data, error } = await state.client.auth.signInWithPassword({
         email: $("adminEmail").value.trim(),
         password: $("adminPassword").value
       });
-      if (error || !data.session) throw new Error(error?.message || "Sign-in failed.");
+      if (error || !data.session) throw new Error(error?.message || "Sign-in failed. Check the email and password.");
       state.session = data.session;
-      await api("admin-dashboard"); // Server-side allow-list check is mandatory.
+      await api("admin-dashboard");
+      // Once the allow-list check succeeds, authentication is complete.
+      // A secondary dashboard-data failure must not undo a successful login.
       $("adminLoginSection").hidden = true;
       $("adminDashboard").hidden = false;
-      await loadDashboardData(true);
+      try {
+        await loadDashboardData(true);
+      } catch (dashboardError) {
+        showToast(`Signed in, but dashboard data could not load: ${dashboardError.message}`, true);
+      }
       showToast("Welcome to the Admin Portal.");
     } catch (error) {
-      await state.client.auth.signOut();
+      // Clear only the local session. A remote logout request here can hang
+      // after the real error and leave the Sign In button disabled.
+      try { void state.client.auth.signOut({ scope: "local" }).catch(() => {}); } catch { /* keep login responsive */ }
       state.session = null;
-      $("loginError").textContent = error.message;
-    } finally { $("adminLoginBtn").disabled = false; }
+      errorBox.textContent = networkState.lastError || error?.message || "Login failed. Please try again.";
+      errorBox.setAttribute("role", "alert");
+    } finally {
+      button.hidden = false;
+      button.style.display = "inline-flex";
+      button.style.visibility = "visible";
+      button.style.opacity = "1";
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      button.innerHTML = originalButtonMarkup;
+    }
   }
 
   async function signOut() {
@@ -568,6 +627,7 @@
     if (!configReady()) $("loginError").textContent = "Setup incomplete. Add the project URL and public key in config.js.";
     if (configReady() && window.supabase?.createClient) {
       state.client = window.supabase.createClient(cfg.supabaseUrl, ANON_KEY, {
+        global: { fetch: (input, init) => fetchWithTimeout(input, init, 20000) },
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });
     } else {
@@ -620,9 +680,10 @@
           $("adminLoginSection").hidden = true;
           $("adminDashboard").hidden = false;
           await loadDashboardData(true);
-        } catch {
-          await state.client.auth.signOut();
+        } catch (error) {
+          try { void state.client.auth.signOut({ scope: "local" }).catch(() => {}); } catch { /* no-op */ }
           state.session = null;
+          $("loginError").textContent = error?.message || "Your previous session is no longer authorized. Please sign in again.";
         }
       });
       state.client.auth.onAuthStateChange((_event, session) => { state.session = session; });

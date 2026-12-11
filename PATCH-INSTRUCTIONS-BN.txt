@@ -1,0 +1,27 @@
+S FILE PROJECT — LOGIN + SERVICE WORKER FIX
+
+এই ZIP-এর ফাইলগুলো Existing GitHub Repository-এর Root-এ একই Path-এ Upload করে পুরোনো ফাইল Replace করুন।
+
+1) config.js
+   - এটি plain JavaScript; কোনো `export` থাকবে না।
+   - Project URL ও Publishable Key বর্তমান public project configuration অনুযায়ী বসানো।
+   - Service Role Key / Database Password এখানে দেবেন না।
+2) sw.js
+   - পুরোনো APP_SHELL/cache.addAll/fetch-cache Worker বাদ দেওয়া হয়েছে।
+   - নতুন Worker পুরোনো s-file-project cache মুছে দেয় এবং config/API cache করে না।
+3) admin.js
+   - Supabase request timeout 20 seconds।
+   - Failed login-এর পরে remote signOut-এর জন্য অপেক্ষা করে Button আটকে থাকবে না।
+   - Button সব অবস্থায় দৃশ্যমান ও পুনরায় সক্রিয় হবে।
+4) index.html + admin.html
+   - config.js এবং app scripts-এর cache-busting version update।
+   - নতুন Worker register/update।
+5) app.js, manifest.webmanifest, assets/icon-192.png, assets/icon-512.png
+   - সম্পূর্ণ PWA assets অন্তর্ভুক্ত।
+
+GitHub Root-এ এই Path-গুলো রাখুন:
+config.js, sw.js, index.html, admin.html, admin.js, app.js, manifest.webmanifest, assets/icon-192.png, assets/icon-512.png
+
+Upload করে Commit changes দিন। তারপর Admin Portal খুলে Ctrl+Shift+R করুন। Browser-এ Application > Service Workers-এ এই project-এর পুরোনো worker থাকলে Unregister করে Page Reload করুন।
+
+এই patch Supabase SQL বা Edge Function code পরিবর্তন করে না। এটি browser-side config/cache এবং Login UI-এর hang fix করে।

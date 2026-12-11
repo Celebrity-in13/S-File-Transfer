@@ -8,20 +8,19 @@
   <title>Admin Portal | S File Project</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=loginfix4">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="config.js?v=3"></script>
-  <script src="admin.js" defer></script>
+  <script src="config.js?v=loginfix4"></script>
+  <script src="admin.js?v=loginfix4" defer></script>
   <script>
+    // Register the recovery worker; it deliberately does not cache app/config/API resources.
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", async () => {
         try {
-          const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+          const registration = await navigator.serviceWorker.register("./sw.js?v=login-recovery-v4", { updateViaCache: "none" });
           await registration.update();
-        } catch (error) {
-          console.warn("S File Project service worker registration failed:", error);
-        }
+        } catch (error) { console.warn("S File Project service worker update failed:", error); }
       });
     }
   </script>

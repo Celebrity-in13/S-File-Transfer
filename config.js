@@ -1,9 +1,8 @@
-/*
- * S FILE PROJECT — PUBLIC FRONTEND CONFIGURATION
- * Replace the two placeholder values with your project URL and Publishable
- * (anon) key. These values are designed to be public. NEVER put a service-role
- * key, database password, or Supabase personal access token in this file.
- */
+/* S File Project public browser configuration.
+   This file must be a plain classic JavaScript script (not an ES module).
+   Only the Supabase Project URL and Publishable/anon key belong here.
+   Never place a secret/service-role key or database password in this file.
+*/
 window.S_FILE_CONFIG = {
   supabaseUrl: "https://ymgccequrfretczxxfvx.supabase.co",
   supabaseAnonKey: "sb_publishable_z8SOpU7N068z0prULjWyVA_Hqfjnfqc",
