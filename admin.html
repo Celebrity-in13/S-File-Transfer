@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f6b45">
+  <meta name="description" content="S File Project administration portal.">
+  <title>Admin Portal | S File Project</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="config.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="page-shell admin-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="S File Project home"><span class="brand-mark">S</span><span><strong>S File Project</strong><small>ADMINISTRATION</small></span></a>
+      <nav class="top-actions"><a class="btn btn-ghost" href="./">← User Portal</a><button id="adminInstallBtn" class="btn btn-soft install-btn" type="button" hidden>↓ Install App</button></nav>
+    </header>
+
+    <main>
+      <section id="adminLoginSection" class="admin-login-wrap">
+        <div class="admin-login-layout">
+          <div class="admin-login-card">
+            <div class="login-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 1 1 8 0V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <p class="eyebrow">SECURE ADMINISTRATION</p>
+            <h1>Welcome back.</h1>
+            <p class="muted">Sign in with your administrator account to manage files, access keys and portal settings.</p>
+            <form id="adminLoginForm" class="stack-form">
+              <label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Enter your admin email" required>
+              <label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button id="adminLoginBtn" class="btn btn-primary btn-wide" type="submit">Sign In <span aria-hidden="true">→</span></button><p id="loginError" class="form-error" role="alert"></p>
+            </form>
+            <div class="gate-foot"><span class="status-dot"></span> Authorized administrators only</div>
+          </div>
+          <aside class="admin-login-aside" aria-label="Administration portal information">
+            <div class="admin-aside-orbit admin-aside-orbit-one"></div><div class="admin-aside-orbit admin-aside-orbit-two"></div>
+            <div class="admin-aside-mark"><span>SF</span><i>✓</i></div>
+            <p class="eyebrow">S FILE PROJECT CONTROL CENTER</p>
+            <h2>Everything in<br><span>one secure place.</span></h2>
+            <p>Manage shared files, control portal access and keep your workspace organized.</p>
+            <div class="admin-aside-points"><span>File history</span><span>Access control</span><span>Storage overview</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="adminDashboard" class="admin-dashboard" hidden>
+        <div class="admin-welcome"><div><p class="eyebrow">CONTROL CENTER</p><h1>Admin Dashboard <span class="heading-dot">.</span></h1><p class="muted">Manage shared files, access keys, storage and portal settings.</p></div><div class="welcome-actions"><span class="live-chip"><span class="status-dot"></span> System Online</span><button id="adminRefreshBtn" class="btn btn-soft" type="button">↻ Refresh</button><button id="adminLogoutBtn" class="btn btn-ghost" type="button">Sign Out</button></div></div>
+
+        <div class="admin-stat-grid">
+          <article class="stat-card"><span class="stat-label">Total Files</span><strong id="adminTotalFiles">—</strong><small>Files in the shared portal</small><span class="stat-icon">▤</span></article>
+          <article class="stat-card"><span class="stat-label">Tracked Storage Used</span><strong id="adminStorageUsed">—</strong><small>Stored file size total</small><span class="stat-icon">◫</span></article>
+          <article class="stat-card"><span class="stat-label">Configured Capacity</span><strong id="adminStorageLimit">—</strong><small>App-level display limit</small><span class="stat-icon">◴</span></article>
+          <article class="stat-card"><span class="stat-label">Largest Upload</span><strong id="adminMaxFile">—</strong><small>Per-file application limit</small><span class="stat-icon">↑</span></article>
+        </div>
+
+        <section class="storage-panel">
+          <div class="storage-panel-top"><div><h2>Storage Overview</h2><p class="muted">Live usage of files managed by S File Project.</p></div><strong id="storagePercent">0%</strong></div>
+          <div class="storage-track"><span id="storageBar"></span></div>
+          <div class="storage-details"><span><i class="legend-dot used"></i> Used: <strong id="storageUsedDetail">—</strong></span><span><i class="legend-dot free"></i> Remaining to configured limit: <strong id="storageFreeDetail">—</strong></span><span class="storage-note">This is tracked bucket usage, not the total quota of your hosting account.</span></div>
+        </section>
+
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button class="admin-tab active" data-tab="history" type="button" role="tab" aria-selected="true">File History</button>
+          <button class="admin-tab" data-tab="keys" type="button" role="tab" aria-selected="false">Secret Keys</button>
+          <button class="admin-tab" data-tab="settings" type="button" role="tab" aria-selected="false">Portal Settings</button>
+          <button class="admin-tab" data-tab="activity" type="button" role="tab" aria-selected="false">Activity Log</button>
+        </div>
+
+        <section id="tab-history" class="admin-tab-panel active">
+          <div class="panel-heading"><div><h2>All File History</h2><p class="muted">Search, filter, preview, download or permanently delete stored files.</p></div><div class="panel-heading-actions"><button id="backupBtn" class="btn btn-soft" type="button">↓ Download Backup</button><button id="clearAllBtn" class="btn btn-danger-soft" type="button">Clear All Files</button></div></div>
+          <div class="toolbar admin-toolbar"><label class="search-box"><span>⌕</span><input id="adminSearch" type="search" placeholder="Search file, sender or description…"></label><label class="filter-select"><span>Sender</span><input id="senderFilter" type="search" placeholder="Name"></label><label class="filter-select"><span>From</span><input id="dateFrom" type="date"></label><label class="filter-select"><span>To</span><input id="dateTo" type="date"></label><button id="applyFiltersBtn" class="btn btn-soft" type="button">Apply Filters</button></div>
+          <div class="file-list-heading admin-file-heading"><span>FILE DETAILS</span><span>SENDER</span><span>SIZE</span><span>UPLOADED</span><span>ACTIONS</span></div>
+          <div id="adminFileList" class="file-list"><div class="empty-state"><strong>Loading file history…</strong></div></div><div class="list-footer"><span id="adminListCount">Showing 0 files</span><button id="adminLoadMoreBtn" class="btn btn-soft" type="button" hidden>Load More Files ↓</button><span>Delete removes the Storage object and its history record.</span></div>
+        </section>
+
+        <section id="tab-keys" class="admin-tab-panel" hidden>
+          <div class="panel-heading"><div><h2>Secret Key Management</h2><p class="muted">Only people with an active key can open the User Portal.</p></div><button id="addKeyBtn" class="btn btn-primary" type="button">＋ Add Secret Key</button></div>
+          <div class="security-note"><span>⌑</span><div><strong>Keep your access keys private.</strong><p>Keys are stored as secure hashes. The original key is shown only while you enter it; save it somewhere safe before sharing.</p></div></div>
+          <div id="keyList" class="key-list"><div class="empty-state"><strong>Loading access keys…</strong></div></div>
+        </section>
+
+        <section id="tab-settings" class="admin-tab-panel" hidden>
+          <div class="panel-heading"><div><h2>Portal Settings</h2><p class="muted">Configure file upload and the storage progress display.</p></div></div>
+          <div class="settings-grid">
+            <form id="maxFileForm" class="setting-card"><div class="setting-icon">↑</div><h3>Maximum File Size</h3><p class="muted">Set the per-file limit. The current Storage bucket has a hard limit of 50 MB.</p><label for="maxFileSize">Upload limit (MB)</label><input id="maxFileSize" type="number" min="1" max="50" step="1" required><button class="btn btn-primary" type="submit">Save Upload Limit</button></form>
+            <form id="storageLimitForm" class="setting-card"><div class="setting-icon">◴</div><h3>Storage Display Capacity</h3><p class="muted">Sets the capacity used by the storage progress bar. This does not change your actual account quota.</p><label for="storageLimit">Capacity (GB)</label><input id="storageLimit" type="number" min="0.1" max="1000" step="0.1" required><button class="btn btn-primary" type="submit">Save Capacity</button></form>
+          </div>
+          <div class="security-note warning-note"><span>!</span><div><strong>Storage quota information</strong><p>The dashboard calculates usage from files registered in this app. To see your full project storage quota and usage, check your hosting provider's project usage page.</p></div></div>
+        </section>
+
+        <section id="tab-activity" class="admin-tab-panel" hidden>
+          <div class="panel-heading"><div><h2>Activity Log</h2><p class="muted">Recent administrator actions.</p></div></div><div id="activityList" class="activity-list"><div class="empty-state"><strong>Loading activity…</strong></div></div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer"><span>© <span id="adminYear"></span> S File Project. All rights reserved.</span><strong>Made By Sudip Biswas (TS Person)</strong></footer>
+  </div>
+
+  <dialog id="keyDialog" class="app-dialog"><form id="keyForm" class="dialog-card" method="dialog"><div class="dialog-top"><div><p class="eyebrow">ACCESS CONTROL</p><h2 id="keyDialogTitle">Add Secret Key</h2><p class="muted">Create a new portal key or rotate an existing one.</p></div><button class="close-btn" type="button" data-close="keyDialog">×</button></div><input id="keyId" type="hidden"><label for="keyLabel">Key Label</label><input id="keyLabel" maxlength="80" placeholder="Example: Team A / Office Users" required><label for="keyValue">Secret Key <em>*</em></label><input id="keyValue" type="password" minlength="16" maxlength="300" placeholder="Use at least 16 characters" required autocomplete="new-password"><label class="check-row"><input id="keyActive" type="checkbox" checked> Key is active</label><p id="keyError" class="form-error" role="alert"></p><div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close="keyDialog">Cancel</button><button class="btn btn-primary" type="submit">Save Secret Key</button></div></form></dialog>
+
+  <dialog id="adminPreviewDialog" class="app-dialog preview-dialog"><div class="dialog-card preview-card"><div class="dialog-top"><div><p class="eyebrow">FILE PREVIEW</p><h2 id="adminPreviewTitle">Preview</h2></div><button class="close-btn" type="button" data-close="adminPreviewDialog">×</button></div><div id="adminPreviewBody" class="preview-body"></div><div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close="adminPreviewDialog">Close</button><a id="adminPreviewDownload" class="btn btn-primary" href="#" target="_blank" rel="noopener">Download File ↓</a></div></div></dialog>
+
+  <div id="adminProgressOverlay" class="progress-overlay" hidden aria-live="polite" aria-busy="true"><div class="progress-card"><div class="progress-head"><span class="progress-spinner"></span><strong id="adminProgressTitle">Working…</strong><b id="adminProgressPercent">0%</b></div><div class="progress-track"><span id="adminProgressBar"></span></div><p id="adminProgressMessage">Please keep this page open.</p></div></div>
+  <div id="adminToastRegion" class="toast-region" aria-live="polite"></div>
+  <div id="clearConfirm" class="mini-modal" hidden><div class="mini-modal-card"><button class="close-btn" id="closeClearConfirm" type="button">×</button><div class="danger-symbol">!</div><h3>Clear all stored files?</h3><p>This permanently deletes every current file from Storage and removes its history. This cannot be undone. A previously issued upload link may still work until it expires (up to 2 hours).</p><label for="clearPhrase">Type <strong>DELETE ALL</strong> to confirm</label><input id="clearPhrase" type="text" autocomplete="off" placeholder="DELETE ALL"><div class="dialog-actions"><button id="cancelClearBtn" class="btn btn-ghost" type="button">Cancel</button><button id="confirmClearBtn" class="btn btn-danger" type="button" disabled>Delete Everything</button></div></div></div>
+</body>
+</html>
