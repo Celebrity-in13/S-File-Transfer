@@ -58,7 +58,9 @@
       const form = document.createElement('form');
       form.method = 'POST'; form.action = API_URL; form.target = frame.name;
       form.enctype = 'application/x-www-form-urlencoded'; form.acceptCharset = 'UTF-8';
-      const payload = Object.assign({}, fields, { requestId });
+      // Keep the application's requestId (for OTP approval) intact.
+      // bridgeRequestId is only for matching the iframe response to this API call.
+      const payload = Object.assign({}, fields, { bridgeRequestId: requestId });
       Object.keys(payload).forEach((name) => {
         const input = document.createElement('input');
         input.type = 'hidden'; input.name = name;
