@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "S File Project",
+  "short_name": "S File",
+  "description": "A simple and secure file transfer portal.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#f6faf7",
+  "theme_color": "#0f6b45",
+  "orientation": "any",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
