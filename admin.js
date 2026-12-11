@@ -101,7 +101,12 @@
     }, 20000);
     let result;
     try { result = await response.json(); } catch { throw new Error(`The server returned an unreadable response (HTTP ${response.status}).`); }
-    if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
+    if (!response.ok) {
+      if (response.status === 504) {
+        throw new Error("Supabase Edge Function timed out (504). The login check is separate now; retry once. If dashboard loading still times out, check s-file-api Logs for the slow database operation.");
+      }
+      throw new Error(result.error || `Request failed (${response.status}).`);
+    }
     return result;
   }
 
@@ -210,19 +215,17 @@
 
   async function loadDashboardData(showLoader = true) {
     const task = async () => {
-      const [dashboard, history, keys, activity] = await Promise.all([
-        api("admin-dashboard"),
-        api("admin-list-files", { offset: 0, limit: 500 }),
-        api("admin-list-keys"),
-        api("admin-audit")
-      ]);
+      // One Edge Function request replaces four parallel calls. The backend
+      // authenticates once and returns only the first 100 history rows.
+      const result = await api("admin-initial-data");
+      const dashboard = result.dashboard || {};
       applyDashboard(dashboard);
-      state.files = history.files || [];
-      state.adminHasMore = state.files.length === 500;
-      state.keys = keys.keys || [];
+      state.files = result.files || [];
+      state.adminHasMore = Boolean(result.hasMoreFiles);
+      state.keys = result.keys || [];
       renderFileHistory();
       renderKeys();
-      renderActivity(activity.logs || []);
+      renderActivity(result.logs || []);
       $("maxFileSize").value = Math.max(1, Math.round((dashboard.maxFileSizeBytes || 52428800) / 1048576));
       $("storageLimit").value = Number(((dashboard.trackedLimitBytes || 1073741824) / 1073741824).toFixed(2));
     };
@@ -584,7 +587,7 @@
       });
       if (error || !data.session) throw new Error(error?.message || "Sign-in failed. Check the email and password.");
       state.session = data.session;
-      await api("admin-dashboard");
+      await api("admin-authorize");
       // Once the allow-list check succeeds, authentication is complete.
       // A secondary dashboard-data failure must not undo a successful login.
       $("adminLoginSection").hidden = true;
@@ -676,7 +679,7 @@
         if (!data.session) return;
         state.session = data.session;
         try {
-          await api("admin-dashboard");
+          await api("admin-authorize");
           $("adminLoginSection").hidden = true;
           $("adminDashboard").hidden = false;
           await loadDashboardData(true);
