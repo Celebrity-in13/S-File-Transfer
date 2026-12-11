@@ -3,7 +3,7 @@
   'use strict';
 
   // Paste the deployed Web App /exec endpoint here once. Users never see or enter it.
-  const API_URL = 'PASTE_DEPLOYED_WEB_APP_EXEC_URL_HERE';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxL_aeznORlmUUjVeuneVeuaeoj_7kCSUYk4aRyC9Z6YEpc2F15E4YuwJh_dzEGCqlB5Q/exec';
   const PORTAL_MODE = document.body.dataset.portal || 'user';
   const MAX_UPLOAD_BYTES = 6 * 1024 * 1024;
   const SESSION_KEY = 'sfp_session_v2';
