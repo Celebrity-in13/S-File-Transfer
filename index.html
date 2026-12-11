@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>S File Project | Secure File Transfer</title>
+  <style>
+    html,body{margin:0;min-height:100%;}
+#pft-root{--pft-ink:#172033;--pft-muted:#718096;--pft-line:#e5eaf1;--pft-panel:#fff;--pft-bg:#f4f7fb;--pft-primary:#2355d6;--pft-primary-dark:#173fa8;--pft-soft:#edf3ff;--pft-green:#12805c;--pft-red:#bd3f4b;color:var(--pft-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.45;background:var(--pft-bg);min-height:100vh;box-sizing:border-box}#pft-root *{box-sizing:border-box}#pft-root button,#pft-root input,#pft-root select{font:inherit}#pft-root button{cursor:pointer}#pft-root .pft-hidden{display:none!important}.pft-app-shell{min-height:100vh;background:radial-gradient(circle at 82% 0%,#eaf0ff 0,transparent 30%),var(--pft-bg)}.pft-topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);background:rgba(255,255,255,.94);border-bottom:1px solid var(--pft-line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.pft-brand{display:flex;align-items:center;gap:12px}.pft-brand-icon{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#285de0,#173a9d);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 8px 18px #2355d633}.pft-brand-title{font-weight:800;letter-spacing:-.02em;font-size:15px}.pft-brand-sub{font-size:11px;color:var(--pft-muted);margin-top:1px}.pft-top-actions{display:flex;align-items:center;gap:14px}.pft-status{display:inline-flex;align-items:center;gap:7px;color:var(--pft-muted);font-size:12px}.pft-status i{width:8px;height:8px;border-radius:50%;background:#d69b2a;display:inline-block}.pft-status.is-online i{background:#16a36a;box-shadow:0 0 0 3px #16a36a1c}.pft-status.is-offline i{background:#d69b2a}.pft-icon-btn{border:1px solid var(--pft-line);background:#fff;border-radius:10px;width:36px;height:36px;color:#586579;font-size:16px}.pft-icon-btn:hover{background:#f5f7fb}.pft-main{max-width:1120px;margin:0 auto;padding:38px clamp(16px,4vw,36px) 50px}.pft-panel{background:#fff;border:1px solid var(--pft-line);border-radius:20px;box-shadow:0 18px 50px #1b31500d}.pft-auth-panel{max-width:480px;padding:34px;margin:6vh auto}.pft-auth-panel h1,.pft-welcome-row h1{font-size:28px;letter-spacing:-.04em;margin:5px 0 8px;line-height:1.15}.pft-eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--pft-primary);text-transform:uppercase}.pft-muted{color:var(--pft-muted);margin:5px 0 0;font-size:13px}.pft-form{display:grid;gap:15px;margin-top:24px}.pft-form label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#344057}.pft-form input{width:100%;border:1px solid #d9e0ea;border-radius:10px;background:#fff;padding:12px 13px;outline:none;color:var(--pft-ink)}.pft-form input:focus,.pft-toolbar input:focus,.pft-toolbar select:focus{border-color:#7897f0;box-shadow:0 0 0 3px #2355d614}.pft-btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s,background .15s;white-space:nowrap}.pft-btn:active{transform:translateY(1px)}.pft-btn-primary{background:var(--pft-primary);color:#fff;box-shadow:0 6px 15px #2355d629}.pft-btn-primary:hover{background:var(--pft-primary-dark)}.pft-btn-secondary{background:#f1f5fb;color:#33415b;border:1px solid #e2e8f2}.pft-btn-secondary:hover{background:#e9eff8}.pft-btn-danger{background:#fff2f3;color:var(--pft-red);border:1px solid #f5d5d8}.pft-note{font-size:11px;color:#78869b;background:#f7f9fc;border:1px solid #edf0f5;padding:12px;border-radius:10px;margin-top:17px;line-height:1.55}.pft-note code{color:#344b8d}.pft-text-btn{background:none;border:0;color:var(--pft-primary);font-weight:700;padding:8px 0;font-size:12px;margin-top:12px}.pft-welcome-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.pft-user-pill{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--pft-line);padding:7px 12px 7px 7px;border-radius:30px;font-size:12px;font-weight:750}.pft-avatar{width:30px;height:30px;display:grid;place-items:center;background:#eaf0ff;color:#234dc0;border-radius:50%;font-weight:800}.pft-user-pill .pft-text-btn{margin:0 0 0 4px;padding:4px}.pft-offline-banner{padding:12px 15px;border:1px solid #f4dfb1;background:#fff9e9;color:#7b5a1d;border-radius:12px;margin-bottom:18px;font-size:12px}.pft-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.pft-stat-card{background:#fff;border:1px solid var(--pft-line);border-radius:15px;padding:16px;display:flex;align-items:center;gap:13px;min-width:0}.pft-stat-icon{width:38px;height:38px;display:grid;place-items:center;background:#edf3ff;color:#2855c8;border-radius:12px;font-size:21px}.pft-stat-label{font-size:11px;color:var(--pft-muted)}.pft-stat-value{font-size:21px;font-weight:800;letter-spacing:-.03em;margin-top:2px}.pft-card{background:#fff;border:1px solid var(--pft-line);border-radius:17px;padding:22px;margin-bottom:16px;box-shadow:0 8px 30px #1b315008}.pft-section-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:17px}.pft-section-heading h2{font-size:18px;letter-spacing:-.025em;margin:4px 0 0}.pft-cloud-icon{font-size:30px;color:#6382d7;background:#edf3ff;border-radius:13px;width:48px;height:48px;display:grid;place-items:center}.pft-dropzone{min-height:180px;border:1.5px dashed #b8c7e5;border-radius:14px;background:linear-gradient(180deg,#f9fbff,#f5f8ff);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#3c4d6a;text-align:center;padding:20px;transition:.2s}.pft-dropzone.is-dragover{border-color:var(--pft-primary);background:#edf3ff;transform:scale(1.005)}.pft-upload-symbol{width:38px;height:38px;background:#e2ebff;color:var(--pft-primary);border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:3px}.pft-dropzone strong{font-size:14px}.pft-dropzone span,.pft-dropzone small{font-size:11px;color:var(--pft-muted)}.pft-dropzone .pft-btn{margin:7px 0 3px}.pft-upload-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}.pft-upload-footer .pft-muted{font-size:11px}.pft-progress-wrap{margin-top:15px}.pft-progress-label{display:flex;justify-content:space-between;color:#5e6b80;font-size:11px;margin-bottom:7px}.pft-progress-track{height:7px;border-radius:10px;background:#e8edf5;overflow:hidden}.pft-progress-bar{height:100%;width:0;background:linear-gradient(90deg,#2355d6,#54a1ed);border-radius:10px;transition:width .2s}.pft-toolbar{display:grid;grid-template-columns:1fr 160px 150px;gap:9px;margin:15px 0}.pft-toolbar input,.pft-toolbar select{min-width:0;width:100%;padding:10px 12px;border:1px solid #dfe5ee;border-radius:10px;background:#fff;color:#354258;outline:none;font-size:12px}.pft-file-list{display:grid;gap:8px}.pft-file-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;border:1px solid #edf0f5;border-radius:12px;padding:12px 13px;min-width:0}.pft-file-main{display:flex;align-items:center;gap:11px;min-width:0}.pft-file-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:11px;background:#f0f4fa;color:#526682;font-size:18px}.pft-file-info{min-width:0}.pft-file-name{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.pft-file-meta{font-size:10px;color:#8a96a8;margin-top:4px}.pft-file-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pft-mini-btn{border:1px solid #e5eaf1;background:#fff;color:#4c5d77;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:750}.pft-mini-btn:hover{background:#f3f6fb}.pft-mini-btn.is-danger{color:var(--pft-red)}.pft-empty{text-align:center;padding:35px 10px;color:#8491a3;display:grid;justify-items:center;gap:5px}.pft-empty strong{color:#536178;font-size:13px}.pft-empty span{font-size:11px}.pft-empty-icon{font-size:29px;color:#b3c0d3}.pft-list-footer{font-size:10px;color:#929daf;margin-top:8px}.pft-settings-card{margin-top:16px}.pft-settings-form{grid-template-columns:minmax(0,1fr) auto;align-items:end}.pft-storage-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:17px}.pft-storage-links a{font-size:12px;color:var(--pft-primary);font-weight:750;text-decoration:none}.pft-storage-links a:hover{text-decoration:underline}.pft-danger-zone{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #f0e5e6;margin-top:23px;padding-top:18px}.pft-danger-zone strong{font-size:12px}.pft-danger-zone .pft-muted{font-size:11px;max-width:560px}.pft-footer{display:flex;justify-content:space-between;gap:12px;color:#9aa5b4;font-size:10px;padding:8px 4px}.pft-toast{position:fixed;right:20px;bottom:20px;z-index:20;max-width:min(400px,calc(100vw - 40px));padding:12px 15px;border-radius:11px;background:#1c2a43;color:#fff;box-shadow:0 10px 30px #14223b40;font-size:12px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.pft-toast.show{opacity:1;transform:translateY(0)}.pft-toast.error{background:#8c2d38}.pft-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px}.pft-modal-backdrop{position:absolute;inset:0;background:#101827a8;backdrop-filter:blur(3px)}.pft-modal-card{position:relative;width:min(850px,100%);max-height:min(88vh,900px);display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 25px 80px #0005}.pft-modal-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--pft-line)}.pft-modal-content{padding:12px;overflow:auto;min-height:180px;display:grid;place-items:center;background:#f5f7fb}.pft-modal-content iframe{width:100%;height:65vh;border:0;background:#fff}.pft-modal-content img{max-width:100%;max-height:65vh;object-fit:contain}.pft-modal-content pre{width:100%;white-space:pre-wrap;overflow:auto;max-height:65vh;background:#fff;padding:16px;border-radius:9px}.pft-modal-actions{padding:12px 16px;border-top:1px solid var(--pft-line);display:flex;justify-content:flex-end}.pft-busy{opacity:.6;pointer-events:none}
+@media(max-width:680px){.pft-topbar{height:62px;padding:0 14px}.pft-brand-icon{width:35px;height:35px}.pft-brand-title{font-size:13px}.pft-brand-sub{font-size:10px}.pft-status{font-size:10px}.pft-main{padding:23px 12px 30px}.pft-auth-panel{padding:24px 18px;margin:4vh auto}.pft-auth-panel h1,.pft-welcome-row h1{font-size:24px}.pft-welcome-row{align-items:flex-start;flex-direction:column}.pft-user-pill{align-self:stretch;justify-content:flex-start}.pft-stats{grid-template-columns:1fr;gap:8px}.pft-stat-card{padding:12px}.pft-stat-value{font-size:18px}.pft-card{padding:16px 13px;border-radius:14px}.pft-section-heading h2{font-size:16px}.pft-section-heading{align-items:flex-start}.pft-dropzone{min-height:175px}.pft-upload-footer{align-items:stretch;flex-direction:column}.pft-upload-footer .pft-btn{width:100%}.pft-toolbar{grid-template-columns:1fr 1fr}.pft-toolbar input{grid-column:1/-1}.pft-file-row{grid-template-columns:1fr;gap:10px}.pft-file-actions{justify-content:flex-start;padding-left:50px}.pft-settings-form{grid-template-columns:1fr}.pft-danger-zone{align-items:flex-start;flex-direction:column}.pft-danger-zone .pft-btn{width:100%}.pft-footer{flex-direction:column}.pft-modal{padding:8px}.pft-modal-card{max-height:94vh}.pft-modal-content iframe{height:68vh}}
+
+  
+/* S File Project refinements */
+#pft-root .pft-file-meta{white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+#pft-root .pft-file-row{align-items:start}
+#pft-root .pft-upload-card .pft-muted{max-width:720px}
+@media(max-width:680px){
+ #pft-root .pft-main{padding-top:22px}
+ #pft-root .pft-stats{grid-template-columns:1fr}
+ #pft-root .pft-welcome-row{align-items:flex-start;flex-direction:column}
+ #pft-root .pft-toolbar{grid-template-columns:1fr}
+ #pft-root .pft-file-row{grid-template-columns:1fr}
+ #pft-root .pft-file-actions{justify-content:flex-start}
+ #pft-root .pft-card{padding:16px}
+ #pft-root .pft-auth-panel{padding:22px;margin:24px auto}
+}
+
+
+#pft-root .pft-upload-meta-fields{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:0 0 14px}
+#pft-root .pft-upload-meta-fields label{display:grid;gap:7px;color:#344057;font-size:12px;font-weight:750}
+#pft-root .pft-upload-meta-fields input,#pft-root .pft-upload-meta-fields textarea{width:100%;border:1px solid #d9e0ea;border-radius:10px;padding:11px 12px;font:inherit;color:var(--pft-ink);background:#fff;resize:vertical}
+#pft-root .pft-upload-meta-fields input:focus,#pft-root .pft-upload-meta-fields textarea:focus{outline:0;border-color:#7897f0;box-shadow:0 0 0 3px #2355d614}
+@media(max-width:680px){#pft-root .pft-upload-meta-fields{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div id="pft-root">
+  <div class="pft-app-shell">
+    <header class="pft-topbar">
+      <div class="pft-brand"><div class="pft-brand-icon">⇄</div><div><div class="pft-brand-title">S File Project</div><div class="pft-brand-sub">Google Drive cloud transfer</div></div></div>
+      <div class="pft-top-actions"><span id="pft-network" class="pft-status"><i></i><span>Checking connection</span></span><button id="pft-top-settings" class="pft-icon-btn" type="button" title="Settings">⚙</button></div>
+    </header>
+
+    <main class="pft-main">
+      <section id="pft-config-screen" class="pft-panel pft-auth-panel pft-hidden">
+        <div class="pft-eyebrow">ONE-TIME CONNECTION</div><h1>Connect your private storage</h1>
+        <p class="pft-muted">Paste the Google Apps Script Web App URL. This HTML page contains no Google credentials or storage keys.</p>
+        <form id="pft-config-form" class="pft-form">
+          <label>Apps Script Web App URL<input id="pft-api-url" type="url" required placeholder="https://script.google.com/macros/s/.../exec"></label>
+          <button class="pft-btn pft-btn-primary" type="submit">Connect storage</button>
+        </form>
+        <div class="pft-note">Use the URL ending in <code>/exec</code>, not the Apps Script editor URL.</div>
+      </section>
+
+      <section id="pft-auth-screen" class="pft-panel pft-auth-panel pft-hidden">
+        <div class="pft-eyebrow">PRIVATE WORKSPACE</div>
+        <h1 id="pft-auth-title">Welcome back</h1>
+        <p id="pft-auth-subtitle" class="pft-muted">Sign in to access your Drive files from any device.</p>
+        <div id="pft-setup-panel" class="pft-hidden">
+          <form id="pft-setup-form" class="pft-form">
+            <label>One-time setup key<input id="pft-setup-key" type="password" required autocomplete="off" placeholder="Paste key from Apps Script execution log"></label>
+            <label>Username<input id="pft-setup-user" type="text" value="Sudip" required minlength="3" maxlength="32" autocomplete="username"></label>
+            <label>Create a strong password<input id="pft-setup-pass" type="password" required minlength="12" autocomplete="new-password" placeholder="At least 12 characters"></label>
+            <label>Confirm password<input id="pft-setup-confirm" type="password" required minlength="12" autocomplete="new-password"></label>
+            <button class="pft-btn pft-btn-primary" type="submit">Create private login</button>
+          </form>
+          <div class="pft-note">For security, do not reuse the password previously shared in chat. Create a new password with at least 12 characters.</div>
+        </div>
+        <div id="pft-login-panel" class="pft-hidden">
+          <form id="pft-login-form" class="pft-form">
+            <label>Username<input id="pft-login-user" type="text" value="Sudip" required autocomplete="username"></label>
+            <label>Password<input id="pft-login-pass" type="password" required autocomplete="current-password"></label>
+            <button class="pft-btn pft-btn-primary" type="submit">Sign in</button>
+          </form>
+          <div class="pft-note">Your session stays active for up to 6 hours. Sign out on shared devices.</div>
+        </div>
+        <button id="pft-change-connection" class="pft-text-btn" type="button">Change storage connection</button>
+      </section>
+
+      <section id="pft-main-screen" class="pft-hidden">
+        <div class="pft-welcome-row"><div><div class="pft-eyebrow">YOUR PRIVATE WORKSPACE</div><h1>File Manager</h1><p class="pft-muted">Upload on one device, download on another.</p></div><div class="pft-user-pill"><span class="pft-avatar">S</span><span id="pft-current-user">Sudip</span><button id="pft-logout" class="pft-text-btn" type="button">Log out</button></div></div>
+        <div id="pft-offline-banner" class="pft-offline-banner pft-hidden"><strong>Offline mode.</strong> Cached files remain visible. New files will be queued on this device and can sync after reconnecting.</div>
+        <div class="pft-stats">
+          <div class="pft-stat-card"><span class="pft-stat-icon">▣</span><div><div class="pft-stat-label">Cloud files</div><div id="pft-stat-files" class="pft-stat-value">0</div></div></div>
+          <div class="pft-stat-card"><span class="pft-stat-icon">⇧</span><div><div class="pft-stat-label">Cloud storage used</div><div id="pft-stat-size" class="pft-stat-value">0 B</div></div></div>
+          <div class="pft-stat-card"><span class="pft-stat-icon">◷</span><div><div class="pft-stat-label">Pending sync</div><div id="pft-stat-queue" class="pft-stat-value">0</div></div></div>
+        </div>
+
+        <section class="pft-card pft-upload-card">
+          <div class="pft-section-heading"><div><div class="pft-eyebrow">TRANSFER FILES</div><h2>Upload files</h2><p class="pft-muted">All file formats accepted. Maximum 6 MB per file with this Apps Script upload method. Sender name and transfer purpose are required.</p></div><span class="pft-cloud-icon">☁</span></div>
+          <div class="pft-upload-meta-fields">
+            <label>Sender / Uploader Name
+              <input id="pft-sender-name" type="text" maxlength="80" autocomplete="name" placeholder="Enter the person sending this file" required>
+            </label>
+            <label>Why are you sending this file? (Purpose / Description)
+              <textarea id="pft-upload-purpose" maxlength="300" rows="2" placeholder="Example: Maintenance report, approved document, project backup..." required></textarea>
+            </label>
+          </div>
+          <div id="pft-dropzone" class="pft-dropzone"><div class="pft-upload-symbol">↑</div><strong>Drop files here</strong><span>or choose files from this device</span><button id="pft-choose-files" class="pft-btn pft-btn-secondary" type="button">Browse files</button><input id="pft-file-input" type="file" multiple hidden><small>PDF, images, documents, spreadsheets, ZIP and more</small></div>
+          <div id="pft-upload-progress" class="pft-progress-wrap pft-hidden"><div class="pft-progress-label"><span id="pft-progress-text">Preparing upload…</span><span id="pft-progress-number">0%</span></div><div class="pft-progress-track"><div id="pft-progress-bar" class="pft-progress-bar"></div></div></div>
+          <div class="pft-upload-footer"><span class="pft-muted">Cloud files stay private in your Google Drive.</span><button id="pft-sync-queue" class="pft-btn pft-btn-primary" type="button">Sync pending files</button></div>
+        </section>
+
+        <section class="pft-card pft-files-card">
+          <div class="pft-section-heading"><div><div class="pft-eyebrow">CLOUD LIBRARY</div><h2>File History</h2><p class="pft-muted">Sender, purpose, date & time, file size and format are recorded for every transfer.</p></div><button id="pft-refresh" class="pft-btn pft-btn-secondary" type="button">↻ Refresh</button></div>
+          <div class="pft-toolbar"><input id="pft-search" type="search" placeholder="Search file name…"><select id="pft-type-filter"><option value="all">All file types</option><option value="image">Images</option><option value="pdf">PDF</option><option value="document">Documents</option><option value="other">Other</option></select><select id="pft-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="size">Largest first</option></select></div>
+          <div id="pft-file-list" class="pft-file-list"></div>
+          <div id="pft-empty" class="pft-empty"><div class="pft-empty-icon">▤</div><strong>No files yet</strong><span>Upload a file to see it here.</span></div>
+          <div id="pft-list-footer" class="pft-list-footer"></div>
+        </section>
+
+        <section id="pft-settings-panel" class="pft-card pft-settings-card pft-hidden">
+          <div class="pft-section-heading"><div><div class="pft-eyebrow">CONNECTION & STORAGE</div><h2>Settings</h2><p class="pft-muted">Manage the backend connection and storage links.</p></div><button id="pft-close-settings" class="pft-icon-btn" type="button" aria-label="Close settings">✕</button></div>
+          <form id="pft-update-config-form" class="pft-form pft-settings-form"><label>Apps Script Web App URL<input id="pft-update-api-url" type="url" required></label><button class="pft-btn pft-btn-secondary" type="submit">Save connection</button></form>
+          <div class="pft-storage-links"><a id="pft-sheet-link" href="#" target="_blank" rel="noopener">Open Google Sheet</a><a id="pft-drive-link" href="#" target="_blank" rel="noopener">Open Drive folder</a></div>
+          <div class="pft-danger-zone"><div><strong>Clear all cloud data</strong><p class="pft-muted">Moves all app-managed Drive files to Trash and clears the Sheet index. This cannot be undone from this app.</p></div><button id="pft-clear-all" class="pft-btn pft-btn-danger" type="button">Clear data</button></div>
+        </section>
+        <footer class="pft-footer"><span>S File Project · Made by Sudip Biswas (TS Person)</span><span>Cloud sync requires an internet connection.</span></footer>
+      </section>
+    </main>
+
+    <div id="pft-toast" class="pft-toast" role="status" aria-live="polite"></div>
+    <div id="pft-modal" class="pft-modal pft-hidden"><div class="pft-modal-backdrop" data-close-modal="1"></div><div class="pft-modal-card"><div class="pft-modal-head"><strong id="pft-modal-title">Preview</strong><button id="pft-modal-close" class="pft-icon-btn" type="button">✕</button></div><div id="pft-modal-content" class="pft-modal-content"></div><div class="pft-modal-actions"><button id="pft-modal-download" class="pft-btn pft-btn-primary" type="button">Download file</button></div></div></div>
+  </div>
+</div>
+
+<script>(function () {
+  'use strict';
+  const root = document.getElementById('pft-root');
+  if (!root || root.dataset.pftInitialized === '1') return;
+  root.dataset.pftInitialized = '1';
+
+  const $ = (id) => root.querySelector('#' + id);
+  const keys = { api: 'pft_api_url_v1', token: 'pft_session_v1', user: 'pft_username_v1', files: 'pft_cached_files_v1' };
+  const maxBytes = 6 * 1024 * 1024;
+  const state = { apiUrl: '', token: '', username: 'Sudip', files: [], online: navigator.onLine, currentBlob: null, currentName: '', currentObjectUrl: '', info: null, busy: false };
+  const pendingRequests = new Map();
+  let dbPromise = null;
+  let toastTimer = null;
+
+  function storageGet(key) { try { return localStorage.getItem(key) || ''; } catch (_) { return ''; } }
+  function storageSet(key, value) { try { localStorage.setItem(key, value); } catch (_) {} }
+  function storageRemove(key) { try { localStorage.removeItem(key); } catch (_) {} }
+  function show(id) { const node = $(id); if (node) node.classList.remove('pft-hidden'); }
+  function hide(id) { const node = $(id); if (node) node.classList.add('pft-hidden'); }
+  function toast(message, isError) {
+    const node = $('pft-toast'); if (!node) return;
+    node.textContent = message; node.classList.toggle('error', !!isError); node.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => node.classList.remove('show'), 3600);
+  }
+  function setNetwork(online) {
+    state.online = !!online;
+    const node = $('pft-network'); if (!node) return;
+    node.classList.toggle('is-online', state.online); node.classList.toggle('is-offline', !state.online);
+    node.querySelector('span').textContent = state.online ? 'Internet connected' : 'Offline';
+    if (state.online) hide('pft-offline-banner'); else show('pft-offline-banner');
+  }
+  function cleanUrl(value) { return String(value || '').trim().replace(/\/$/, ''); }
+  function switchScreens(which) {
+    ['pft-config-screen', 'pft-auth-screen', 'pft-main-screen'].forEach(hide);
+    show(which);
+    $('pft-top-settings').classList.toggle('pft-hidden', which !== 'pft-main-screen');
+  }
+  function formatBytes(bytes) {
+    const n = Number(bytes || 0);
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+  function formatDate(value) {
+    if (!value) return 'Date unavailable';
+    const d = new Date(value);
+    return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleString();
+  }
+  function fileCategory(file) {
+    const type = String(file.mimeType || '').toLowerCase();
+    const name = String(file.name || '').toLowerCase();
+    if (type.startsWith('image/')) return 'image';
+    if (type === 'application/pdf' || name.endsWith('.pdf')) return 'pdf';
+    if (/document|spreadsheet|presentation|msword|wordprocessingml|excel|officedocument/.test(type) || /\.(docx?|xlsx?|pptx?)$/.test(name)) return 'document';
+    return 'other';
+  }
+  function fileSymbol(file) {
+    const c = fileCategory(file);
+    return c === 'image' ? '▧' : c === 'pdf' ? 'PDF' : c === 'document' ? 'DOC' : 'FILE';
+  }
+  function persistFiles() { storageSet(keys.files, JSON.stringify(state.files)); }
+  function loadCachedFiles() {
+    try { const parsed = JSON.parse(storageGet(keys.files) || '[]'); return Array.isArray(parsed) ? parsed : []; }
+    catch (_) { return []; }
+  }
+
+  function apiCall(fields, timeoutMs) {
+    return new Promise((resolve, reject) => {
+      if (!state.apiUrl) return reject(new Error('Add your Apps Script Web App URL first.'));
+      const requestId = 'pft_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2) + '_' + Math.random().toString(36).slice(2);
+      const frame = document.createElement('iframe');
+      frame.name = 'pft_frame_' + requestId;
+      frame.title = 'File Transfer API response';
+      frame.style.cssText = 'position:absolute;width:1px;height:1px;left:-10000px;top:-10000px;border:0;opacity:0';
+      frame.setAttribute('aria-hidden', 'true');
+      const form = document.createElement('form');
+      form.method = 'POST'; form.action = state.apiUrl; form.target = frame.name;
+      form.enctype = 'application/x-www-form-urlencoded'; form.acceptCharset = 'UTF-8';
+      const allFields = Object.assign({}, fields, { requestId: requestId });
+      Object.keys(allFields).forEach((name) => {
+        const input = document.createElement('input'); input.type = 'hidden'; input.name = name; input.value = String(allFields[name] == null ? '' : allFields[name]); form.appendChild(input);
+      });
+      const cleanup = () => { pendingRequests.delete(requestId); try { form.remove(); frame.remove(); } catch (_) {} };
+      const timer = setTimeout(() => { cleanup(); reject(new Error('The Google Apps Script did not reply. Check the /exec URL and Web App access setting, then try again.')); }, timeoutMs || 90000);
+      pendingRequests.set(requestId, { resolve: (payload) => { clearTimeout(timer); cleanup(); if (!payload || payload.ok !== true) reject(new Error((payload && payload.error) || 'The server could not complete this request.')); else resolve(payload); }, reject: (err) => { clearTimeout(timer); cleanup(); reject(err); } });
+      document.body.appendChild(frame); document.body.appendChild(form);
+      try { form.submit(); } catch (err) { clearTimeout(timer); cleanup(); reject(err); }
+    });
+  }
+
+  window.addEventListener('message', (event) => {
+    const data = event && event.data;
+    if (!data || data.channel !== 'pft-bridge' || !data.requestId) return;
+    const request = pendingRequests.get(data.requestId);
+    if (request) request.resolve(data.payload);
+  });
+
+  async function connectBackend() {
+    state.apiUrl = cleanUrl(storageGet(keys.api));
+    if (!state.apiUrl) { switchScreens('pft-config-screen'); return; }
+    $('pft-api-url').value = state.apiUrl;
+    setNetwork(navigator.onLine);
+    if (!navigator.onLine && storageGet(keys.token)) {
+      state.token = storageGet(keys.token); state.username = storageGet(keys.user) || 'Sudip'; state.files = loadCachedFiles();
+      switchScreens('pft-main-screen'); updateUserAndStats(); renderFiles(); refreshQueueCount(); setNetwork(false);
+      toast('Offline mode: showing the last cached file list.'); return;
+    }
+    try {
+      const response = await apiCall({ action: 'ping' }, 30000);
+      if (response.setupRequired) { switchScreens('pft-auth-screen'); show('pft-setup-panel'); hide('pft-login-panel'); $('pft-auth-title').textContent = 'Set up your private login'; $('pft-auth-subtitle').textContent = 'Use the one-time key from the Apps Script execution log.'; }
+      else {
+        hide('pft-setup-panel'); show('pft-login-panel'); $('pft-auth-title').textContent = 'Welcome back'; $('pft-auth-subtitle').textContent = 'Sign in to access your private Drive files.';
+        const savedToken = storageGet(keys.token);
+        if (savedToken) {
+          state.token = savedToken; state.username = storageGet(keys.user) || 'Sudip';
+          try { await enterApp(true); return; }
+          catch (err) { state.token = ''; storageRemove(keys.token); }
+        }
+        switchScreens('pft-auth-screen');
+      }
+    } catch (err) {
+      if (!navigator.onLine && storageGet(keys.token)) {
+        state.token = storageGet(keys.token); state.username = storageGet(keys.user) || 'Sudip'; state.files = loadCachedFiles();
+        switchScreens('pft-main-screen'); updateUserAndStats(); renderFiles(); setNetwork(false); toast('Offline mode: showing the last cached file list.');
+      } else {
+        switchScreens('pft-config-screen'); toast(err.message, true);
+      }
+    }
+  }
+
+  async function enterApp(silent) {
+    state.username = storageGet(keys.user) || state.username || 'Sudip';
+    switchScreens('pft-main-screen'); updateUserAndStats();
+    try {
+      await refreshFiles();
+      const info = await apiCall({ action: 'info', token: state.token }, 30000);
+      state.info = info; updateStorageLinks();
+      if (!silent) toast('Signed in successfully.');
+    } catch (err) {
+      if (!navigator.onLine) { setNetwork(false); state.files = loadCachedFiles(); renderFiles(); updateUserAndStats(); }
+      else throw err;
+    }
+    refreshQueueCount();
+  }
+
+  async function refreshFiles() {
+    const response = await apiCall({ action: 'list', token: state.token }, 60000);
+    state.files = response.files || [];
+    persistFiles(); renderFiles(); updateUserAndStats(); setNetwork(true);
+    return state.files;
+  }
+
+  function updateUserAndStats() {
+    $('pft-current-user').textContent = state.username || 'User';
+    if ($('pft-sender-name') && !$('pft-sender-name').value) $('pft-sender-name').value = state.username || '';
+    if ($('pft-sender-name') && !$('pft-sender-name').value) $('pft-sender-name').value = state.username || '';
+    $('pft-stat-files').textContent = String(state.files.length);
+    $('pft-stat-size').textContent = formatBytes(state.files.reduce((sum, file) => sum + Number(file.size || 0), 0));
+  }
+  function updateStorageLinks() {
+    const sheet = $('pft-sheet-link'), drive = $('pft-drive-link');
+    if (state.info && state.info.spreadsheetUrl) { sheet.href = state.info.spreadsheetUrl; sheet.classList.remove('pft-hidden'); }
+    else { sheet.href = '#'; }
+    if (state.info && state.info.folderUrl) { drive.href = state.info.folderUrl; drive.classList.remove('pft-hidden'); }
+    else { drive.href = '#'; }
+  }
+
+  function makeFileRow(file) {
+    const row = document.createElement('div'); row.className = 'pft-file-row';
+    const main = document.createElement('div'); main.className = 'pft-file-main';
+    const icon = document.createElement('div'); icon.className = 'pft-file-icon'; icon.textContent = fileSymbol(file);
+    const info = document.createElement('div'); info.className = 'pft-file-info';
+    const name = document.createElement('div'); name.className = 'pft-file-name'; name.textContent = file.name || 'Unnamed file'; name.title = file.name || '';
+    const meta = document.createElement('div'); meta.className = 'pft-file-meta';
+    const sender = file.senderName || file.uploadedBy || 'Unknown sender';
+    const purpose = file.purpose || 'No description';
+    const ext = file.extension || (String(file.name || '').includes('.') ? String(file.name).split('.').pop().toUpperCase() : 'NO EXT');
+    meta.textContent = 'By ' + sender + ' · ' + formatDate(file.uploadedAt) + ' · ' + formatBytes(file.size) + ' · ' + ext + ' · ' + purpose;
+    info.append(name, meta); main.append(icon, info);
+    const actions = document.createElement('div'); actions.className = 'pft-file-actions';
+    const preview = document.createElement('button'); preview.type = 'button'; preview.className = 'pft-mini-btn'; preview.textContent = canPreview(file) ? 'View' : 'Info'; preview.disabled = !canPreview(file); preview.addEventListener('click', () => previewFile(file));
+    const download = document.createElement('button'); download.type = 'button'; download.className = 'pft-mini-btn'; download.textContent = 'Download'; download.addEventListener('click', () => downloadFile(file));
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'pft-mini-btn is-danger'; del.textContent = 'Delete'; del.addEventListener('click', () => deleteFile(file));
+    actions.append(preview, download, del); row.append(main, actions); return row;
+  }
+  function canPreview(file) {
+    const type = String(file.mimeType || '').toLowerCase();
+    return type === 'application/pdf' || type.startsWith('image/') || type.startsWith('text/plain');
+  }
+  function renderFiles() {
+    const host = $('pft-file-list'); host.replaceChildren();
+    const query = String($('pft-search').value || '').trim().toLowerCase();
+    const type = $('pft-type-filter').value; const sort = $('pft-sort').value;
+    let items = state.files.filter(file => String(file.name || '').toLowerCase().includes(query));
+    if (type !== 'all') items = items.filter(file => fileCategory(file) === type);
+    items.sort((a, b) => {
+      if (sort === 'oldest') return new Date(a.uploadedAt || 0) - new Date(b.uploadedAt || 0);
+      if (sort === 'name') return String(a.name).localeCompare(String(b.name));
+      if (sort === 'size') return Number(b.size || 0) - Number(a.size || 0);
+      return new Date(b.uploadedAt || 0) - new Date(a.uploadedAt || 0);
+    });
+    items.forEach(file => host.appendChild(makeFileRow(file)));
+    $('pft-empty').classList.toggle('pft-hidden', items.length > 0);
+    $('pft-list-footer').textContent = items.length ? ('Showing ' + items.length + ' of ' + state.files.length + ' cloud files') : '';
+  }
+
+  function base64ToBlob(base64, mimeType) {
+    const binary = atob(base64); const chunk = 1024 * 32; const parts = [];
+    for (let offset = 0; offset < binary.length; offset += chunk) {
+      const slice = binary.slice(offset, offset + chunk); const bytes = new Uint8Array(slice.length);
+      for (let i = 0; i < slice.length; i++) bytes[i] = slice.charCodeAt(i);
+      parts.push(bytes);
+    }
+    return new Blob(parts, { type: mimeType || 'application/octet-stream' });
+  }
+  async function fetchFileBlob(file) {
+    const response = await apiCall({ action: 'download', token: state.token, fileId: file.id }, 90000);
+    return { blob: base64ToBlob(response.file.base64, response.file.mimeType), name: response.file.name, mimeType: response.file.mimeType };
+  }
+  function triggerDownload(blob, name) {
+    const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href = url; a.download = name || 'download'; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+  async function downloadFile(file) {
+    try { toast('Preparing download…'); const result = await fetchFileBlob(file); triggerDownload(result.blob, result.name); toast('Download started.'); }
+    catch (err) { toast(err.message, true); }
+  }
+  async function previewFile(file) {
+    try {
+      toast('Loading preview…'); const result = await fetchFileBlob(file);
+      if (state.currentObjectUrl) URL.revokeObjectURL(state.currentObjectUrl);
+      state.currentBlob = result.blob; state.currentName = result.name; state.currentObjectUrl = URL.createObjectURL(result.blob);
+      $('pft-modal-title').textContent = result.name; const content = $('pft-modal-content'); content.replaceChildren();
+      if (result.mimeType.startsWith('image/')) { const img = document.createElement('img'); img.src = state.currentObjectUrl; img.alt = result.name; content.appendChild(img); }
+      else if (result.mimeType === 'application/pdf') { const frame = document.createElement('iframe'); frame.src = state.currentObjectUrl; frame.title = result.name; content.appendChild(frame); }
+      else if (result.mimeType.startsWith('text/plain')) { const pre = document.createElement('pre'); pre.textContent = await result.blob.text(); content.appendChild(pre); }
+      else { const message = document.createElement('div'); message.textContent = 'Preview is not available for this file type. Use Download.'; content.appendChild(message); }
+      show('pft-modal');
+    } catch (err) { toast(err.message, true); }
+  }
+  function closeModal() { hide('pft-modal'); if (state.currentObjectUrl) URL.revokeObjectURL(state.currentObjectUrl); state.currentObjectUrl = ''; state.currentBlob = null; }
+
+  async function deleteFile(file) {
+    if (!window.confirm('Delete "' + file.name + '" from your private Drive storage?')) return;
+    try { await apiCall({ action: 'delete', token: state.token, fileId: file.id }); await refreshFiles(); toast('File deleted.'); }
+    catch (err) { toast(err.message, true); }
+  }
+
+  function openQueueDb() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) return reject(new Error('This browser does not support offline file queue.'));
+      const request = indexedDB.open('pft_offline_queue_v1', 1);
+      request.onupgradeneeded = () => { const db = request.result; if (!db.objectStoreNames.contains('queue')) db.createObjectStore('queue', { keyPath: 'id' }); };
+      request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error || new Error('Could not open offline queue.'));
+    });
+    return dbPromise;
+  }
+  async function queuePut(file, metadata) {
+    const db = await openQueueDb(); const item = { id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2), name: file.name, type: file.type || 'application/octet-stream', size: file.size, blob: file, queuedAt: new Date().toISOString(), senderName: metadata.senderName, purpose: metadata.purpose };
+    return new Promise((resolve, reject) => { const tx = db.transaction('queue', 'readwrite'); tx.objectStore('queue').put(item); tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); });
+  }
+  async function queueAll() {
+    const db = await openQueueDb();
+    return new Promise((resolve, reject) => { const tx = db.transaction('queue', 'readonly'); const req = tx.objectStore('queue').getAll(); req.onsuccess = () => resolve(req.result || []); req.onerror = () => reject(req.error); });
+  }
+  async function queueRemove(id) {
+    const db = await openQueueDb();
+    return new Promise((resolve, reject) => { const tx = db.transaction('queue', 'readwrite'); tx.objectStore('queue').delete(id); tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); });
+  }
+  async function queueClear() {
+    try { const db = await openQueueDb(); await new Promise((resolve, reject) => { const tx = db.transaction('queue', 'readwrite'); tx.objectStore('queue').clear(); tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); }); } catch (_) {}
+  }
+  async function refreshQueueCount() {
+    try { const items = await queueAll(); $('pft-stat-queue').textContent = String(items.length); $('pft-sync-queue').disabled = items.length === 0; }
+    catch (_) { $('pft-stat-queue').textContent = '—'; $('pft-sync-queue').disabled = true; }
+  }
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => { const value = String(reader.result || ''); resolve(value.slice(value.indexOf(',') + 1)); }; reader.onerror = () => reject(new Error('Could not read ' + file.name)); reader.readAsDataURL(file); });
+  }
+  function setProgress(text, percent) {
+    show('pft-upload-progress'); $('pft-progress-text').textContent = text; $('pft-progress-number').textContent = Math.round(percent) + '%'; $('pft-progress-bar').style.width = Math.max(0, Math.min(100, percent)) + '%';
+  }
+  function hideProgress() { hide('pft-upload-progress'); $('pft-progress-bar').style.width = '0%'; }
+  async function uploadFileObject(file, metadata) {
+    if (file.size > maxBytes) throw new Error(file.name + ' is larger than the 6 MB per-file limit.');
+    const data = await fileToBase64(file);
+    return apiCall({
+      action: 'upload', token: state.token, fileName: file.name,
+      mimeType: file.type || 'application/octet-stream', fileData: data,
+      senderName: metadata.senderName, purpose: metadata.purpose
+    }, 150000);
+  }
+  async function handleFiles(fileList) {
+    const files = Array.from(fileList || []); if (!files.length) return;
+    const senderName = String($('pft-sender-name').value || '').trim();
+    const purpose = String($('pft-upload-purpose').value || '').trim();
+    if (!senderName) { toast('Enter the sender / uploader name before uploading.', true); $('pft-sender-name').focus(); $('pft-file-input').value = ''; return; }
+    if (!purpose) { toast('Enter why you are sending these files before uploading.', true); $('pft-upload-purpose').focus(); $('pft-file-input').value = ''; return; }
+    const metadata = { senderName: senderName.slice(0, 80), purpose: purpose.slice(0, 300) };
+    let completed = 0;
+    for (const file of files) {
+      try {
+        if (file.size > maxBytes) throw new Error(file.name + ' is larger than the 6 MB limit.');
+        if (navigator.onLine && state.token) {
+          setProgress('Uploading ' + file.name, (completed / files.length) * 100);
+          try { await uploadFileObject(file, metadata); }
+          catch (err) {
+            if (!navigator.onLine) { await queuePut(file, metadata); toast(file.name + ' saved to offline queue.'); }
+            else throw err;
+          }
+        } else {
+          await queuePut(file, metadata); toast(file.name + ' added to this device’s offline queue.');
+        }
+      } catch (err) { toast(err.message, true); }
+      completed++;
+      setProgress('Processed ' + completed + ' of ' + files.length, (completed / files.length) * 100);
+    }
+    setTimeout(hideProgress, 900); $('pft-file-input').value = '';
+    await refreshQueueCount();
+    if (navigator.onLine && state.token) { try { await refreshFiles(); } catch (_) {} }
+  }
+  async function syncQueue() {
+    if (!navigator.onLine) return toast('Reconnect to the internet before syncing.', true);
+    if (!state.token) return toast('Sign in first, then sync your queued files.', true);
+    let items;
+    try { items = await queueAll(); } catch (err) { return toast(err.message, true); }
+    if (!items.length) return toast('There are no pending files.');
+    let done = 0;
+    for (const item of items) {
+      try {
+        setProgress('Syncing ' + item.name, (done / items.length) * 100);
+        await uploadFileObject(item.blob, { senderName: item.senderName || state.username, purpose: item.purpose || 'Offline queued transfer' }); await queueRemove(item.id); done++;
+        setProgress('Synced ' + done + ' of ' + items.length, (done / items.length) * 100);
+      } catch (err) { toast('Sync stopped: ' + err.message, true); break; }
+    }
+    setTimeout(hideProgress, 900); await refreshQueueCount();
+    try { await refreshFiles(); } catch (_) {}
+    if (done === items.length) toast('All queued files synced.');
+  }
+
+  function openSettings() {
+    $('pft-update-api-url').value = state.apiUrl; show('pft-settings-panel');
+    if (state.token && navigator.onLine) apiCall({ action: 'info', token: state.token }).then(info => { state.info = info; updateStorageLinks(); }).catch(() => {});
+    $('pft-settings-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  async function clearAll() {
+    const typed = window.prompt('This will move ALL app-managed files to Google Drive Trash and clear the Sheet index. Type DELETE ALL FILES to continue:');
+    if (typed !== 'DELETE ALL FILES') return toast('Clear operation cancelled.');
+    try {
+      const result = await apiCall({ action: 'clearAll', token: state.token, confirmText: typed }, 120000);
+      await queueClear(); state.files = []; persistFiles(); renderFiles(); updateUserAndStats(); await refreshQueueCount(); toast(result.message || 'All cloud records cleared.');
+    } catch (err) { toast(err.message, true); }
+  }
+
+  $('pft-config-form').addEventListener('submit', async (event) => {
+    event.preventDefault(); const url = cleanUrl($('pft-api-url').value);
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) return toast('Paste a valid Apps Script Web App URL ending in /exec.', true);
+    state.apiUrl = url; storageSet(keys.api, url); toast('Testing your storage connection…'); await connectBackend();
+  });
+  $('pft-change-connection').addEventListener('click', () => { $('pft-api-url').value = state.apiUrl; switchScreens('pft-config-screen'); });
+  $('pft-setup-form').addEventListener('submit', async (event) => {
+    event.preventDefault(); const password = $('pft-setup-pass').value; const confirm = $('pft-setup-confirm').value;
+    if (password !== confirm) return toast('Passwords do not match.', true);
+    try {
+      await apiCall({ action: 'setup', setupToken: $('pft-setup-key').value.trim(), username: $('pft-setup-user').value.trim(), password: password });
+      $('pft-login-user').value = $('pft-setup-user').value.trim(); $('pft-login-pass').value = ''; $('pft-setup-form').reset();
+      hide('pft-setup-panel'); show('pft-login-panel'); $('pft-auth-title').textContent = 'Login is ready'; $('pft-auth-subtitle').textContent = 'Your admin account has been created. Sign in to continue.'; toast('Private login created.');
+    } catch (err) { toast(err.message, true); }
+  });
+  $('pft-login-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+      const response = await apiCall({ action: 'login', username: $('pft-login-user').value.trim(), password: $('pft-login-pass').value });
+      state.token = response.token; state.username = response.username; storageSet(keys.token, state.token); storageSet(keys.user, state.username); $('pft-login-pass').value = '';
+      await enterApp(false);
+    } catch (err) { toast(err.message, true); }
+  });
+  $('pft-logout').addEventListener('click', async () => {
+    const token = state.token; state.token = ''; storageRemove(keys.token); storageRemove(keys.user);
+    try { if (token && navigator.onLine) await apiCall({ action: 'logout', token }, 15000); } catch (_) {}
+    state.files = loadCachedFiles(); hide('pft-main-screen'); show('pft-auth-screen'); hide('pft-setup-panel'); show('pft-login-panel'); $('pft-auth-title').textContent = 'Welcome back'; $('pft-auth-subtitle').textContent = 'Sign in to access your private Drive files.'; toast('You have been logged out.');
+  });
+  $('pft-top-settings').addEventListener('click', openSettings);
+  $('pft-close-settings').addEventListener('click', () => hide('pft-settings-panel'));
+  $('pft-update-config-form').addEventListener('submit', async (event) => {
+    event.preventDefault(); const url = cleanUrl($('pft-update-api-url').value);
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) return toast('Paste a valid Apps Script /exec URL.', true);
+    state.apiUrl = url; storageSet(keys.api, url); toast('Connection saved.');
+    try { const response = await apiCall({ action: 'ping' }); if (!response.ok) throw new Error('Backend did not respond.'); await refreshFiles(); }
+    catch (err) { toast(err.message, true); }
+  });
+  $('pft-clear-all').addEventListener('click', clearAll);
+  $('pft-refresh').addEventListener('click', async () => { try { await refreshFiles(); toast('File list refreshed.'); } catch (err) { toast(err.message, true); } });
+  $('pft-search').addEventListener('input', renderFiles); $('pft-type-filter').addEventListener('change', renderFiles); $('pft-sort').addEventListener('change', renderFiles);
+  $('pft-choose-files').addEventListener('click', () => $('pft-file-input').click());
+  $('pft-file-input').addEventListener('change', (event) => handleFiles(event.target.files));
+  $('pft-sync-queue').addEventListener('click', syncQueue);
+  const dropzone = $('pft-dropzone');
+  ['dragenter', 'dragover'].forEach(name => dropzone.addEventListener(name, event => { event.preventDefault(); dropzone.classList.add('is-dragover'); }));
+  ['dragleave', 'drop'].forEach(name => dropzone.addEventListener(name, event => { event.preventDefault(); dropzone.classList.remove('is-dragover'); }));
+  dropzone.addEventListener('drop', event => handleFiles(event.dataTransfer.files));
+  $('pft-modal-close').addEventListener('click', closeModal);
+  $('pft-modal').addEventListener('click', event => { if (event.target && event.target.dataset.closeModal) closeModal(); });
+  $('pft-modal-download').addEventListener('click', () => { if (state.currentBlob) triggerDownload(state.currentBlob, state.currentName); });
+  window.addEventListener('online', () => {
+    setNetwork(true);
+    if (state.token) refreshFiles().catch((err) => {
+      if (/session has expired/i.test(err.message || '')) {
+        state.token = ''; storageRemove(keys.token); switchScreens('pft-auth-screen'); hide('pft-setup-panel'); show('pft-login-panel');
+        $('pft-auth-title').textContent = 'Please sign in again'; toast('Your saved session expired. Sign in, then sync pending files.', true);
+      }
+    });
+    refreshQueueCount();
+  });
+  window.addEventListener('offline', () => { setNetwork(false); state.files = loadCachedFiles(); renderFiles(); updateUserAndStats(); });
+
+  state.apiUrl = cleanUrl(storageGet(keys.api)); state.token = storageGet(keys.token); state.username = storageGet(keys.user) || 'Sudip';
+  state.files = loadCachedFiles(); setNetwork(navigator.onLine);
+  connectBackend();
+})();
+</script>
+</body>
+</html>
