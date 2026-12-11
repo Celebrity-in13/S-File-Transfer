@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087b50">
+  <meta name="description" content="S File Project — secure file transfer portal with administrator-approved access.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="S File Project">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>S File Project</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="S File Project home">
+        <span class="brand-mark" aria-hidden="true">⇄</span>
+        <span class="brand-copy"><strong>S File Project</strong><small>Secure File Transfer</small></span>
+      </a>
+      <div class="top-actions">
+        <span id="networkStatus" class="network-status"><i></i><span>Connecting</span></span>
+        <button id="installApp" class="btn btn-install" type="button"><span aria-hidden="true">⇩</span> Install App</button>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      <section id="loginView" class="auth-card view-hidden" aria-labelledby="loginTitle">
+        <div class="eyebrow">SECURE ACCESS</div>
+        <div class="auth-symbol" aria-hidden="true">↗</div>
+        <h1 id="loginTitle">Welcome back</h1>
+        <p class="muted">Sign in with your account. User access requires administrator approval for every new login.</p>
+        <form id="loginForm" class="form-stack">
+          <label>Email address<input id="loginEmail" type="email" value="sudip@celebrity.com" autocomplete="username" required maxlength="254" placeholder="name@company.com"></label>
+          <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required maxlength="128" placeholder="Enter your password"></label>
+          <button id="loginSubmit" class="btn btn-primary btn-wide" type="submit">Continue</button>
+        </form>
+        <p class="helper-note">A six-digit access code is generated in the Admin Panel. It is not sent by email.</p>
+      </section>
+
+      <section id="approvalView" class="auth-card view-hidden" aria-labelledby="approvalTitle">
+        <div class="eyebrow">ADMINISTRATOR APPROVAL</div>
+        <div class="auth-symbol waiting" aria-hidden="true">⌛</div>
+        <h1 id="approvalTitle">Approval required</h1>
+        <p id="approvalMessage" class="muted">Your request has been sent to the administrator. Enter the one-time code after it is approved.</p>
+        <div class="request-chip"><span>Account</span><strong id="approvalEmail">—</strong></div>
+        <form id="otpForm" class="form-stack">
+          <label>Six-digit one-time passcode<input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" required></label>
+          <button id="otpSubmit" class="btn btn-primary btn-wide" type="submit">Verify & Sign In</button>
+        </form>
+        <button id="backToLogin" class="text-button" type="button">Back to sign in</button>
+        <p class="helper-note">The passcode expires after five minutes and can only be used once.</p>
+      </section>
+
+      <section id="adminView" class="view-hidden">
+        <div class="page-heading">
+          <div><div class="eyebrow">ADMINISTRATION</div><h1>Admin Panel</h1><p class="muted">Approve access, manage accounts and update passwords.</p></div>
+          <div class="account-pill"><span class="avatar">A</span><span id="adminEmailLabel">Administrator</span><button id="adminOpenFiles" class="text-button compact" type="button">Open File Portal</button><button class="text-button compact" id="adminLogout" type="button">Log out</button></div>
+        </div>
+        <div class="admin-grid">
+          <section class="panel-card span-2">
+            <div class="section-head"><div><div class="eyebrow">ACCESS CONTROL</div><h2>Login Requests</h2><p class="muted">Approve each user login and generate a six-digit passcode.</p></div><button id="refreshAdmin" class="btn btn-light" type="button">↻ Refresh</button></div>
+            <div id="requestsList" class="request-list"><div class="empty-state">Loading requests…</div></div>
+          </section>
+          <section class="panel-card">
+            <div class="eyebrow">USER MANAGEMENT</div><h2>Create User Account</h2><p class="muted">Create an account for an employee or team member.</p>
+            <form id="createUserForm" class="form-stack compact-form">
+              <label>User email<input id="newUserEmail" type="email" required maxlength="254" placeholder="user@company.com"></label>
+              <label>Temporary password<input id="newUserPassword" type="password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
+              <button class="btn btn-primary btn-wide" type="submit">Create User</button>
+            </form>
+          </section>
+          <section class="panel-card">
+            <div class="eyebrow">ACCOUNT SECURITY</div><h2>Admin Password</h2><p class="muted">Change the administrator password securely.</p>
+            <form id="adminPasswordForm" class="form-stack compact-form">
+              <label>Current password<input id="adminCurrentPassword" type="password" required autocomplete="current-password"></label>
+              <label>New password<input id="adminNewPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+              <label>Confirm new password<input id="adminConfirmPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+              <button class="btn btn-primary btn-wide" type="submit">Update Admin Password</button>
+            </form>
+          </section>
+          <section class="panel-card span-2">
+            <div class="section-head"><div><div class="eyebrow">ACCOUNTS</div><h2>Registered Users</h2><p class="muted">Reset user passwords or enable and disable accounts.</p></div></div>
+            <div id="usersList" class="users-list"><div class="empty-state">Loading users…</div></div>
+          </section>
+          <section class="panel-card span-2 danger-panel">
+            <div class="section-head"><div><div class="eyebrow">SYSTEM ACTION</div><h2>Clear All Transfer Records</h2><p class="muted">This moves all app-managed files to Trash and clears the transfer index.</p></div><button id="clearAllFiles" class="btn btn-danger" type="button">Clear All Files</button></div>
+          </section>
+        </div>
+        <footer class="footer"><span>Made By Sudip Biswas (TS Person)</span><span>S File Project</span></footer>
+      </section>
+
+      <section id="fileView" class="view-hidden">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR WORKSPACE</div><h1>File Transfer</h1><p class="muted">Upload, share and manage files across your devices.</p></div>
+          <div class="account-pill"><span class="avatar" id="userAvatar">U</span><span id="currentUser">User</span><button id="returnAdmin" class="text-button compact view-hidden" type="button">Admin Panel</button><button class="text-button compact" id="userLogout" type="button">Log out</button></div>
+        </div>
+        <div id="offlineBanner" class="offline-banner view-hidden">You are offline. Queued files will sync automatically when your connection returns.</div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">▣</span><div><small>Total Files</small><strong id="statFiles">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">⇧</span><div><small>Storage Used</small><strong id="statSize">0 B</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">◷</span><div><small>Pending Uploads</small><strong id="statQueue">0</strong></div></article>
+        </div>
+
+        <section class="panel-card upload-card">
+          <div class="section-head"><div><div class="eyebrow">SEND FILES</div><h2>Upload Files</h2><p class="muted">All file formats are accepted. Maximum 6 MB per file.</p></div><div class="large-icon" aria-hidden="true">☁</div></div>
+          <div class="upload-fields">
+            <label>Sender / Uploader Name<input id="senderName" type="text" maxlength="80" required placeholder="Enter sender name"></label>
+            <label>Transfer Purpose / Description<textarea id="transferPurpose" rows="2" maxlength="300" required placeholder="Why are you sending this file?"></textarea></label>
+          </div>
+          <div id="dropZone" class="drop-zone">
+            <div class="upload-symbol" aria-hidden="true">↑</div><strong>Drop files here</strong><span>or browse files from your device</span>
+            <button id="browseFiles" class="btn btn-light" type="button">Browse Files</button>
+            <input id="fileInput" type="file" multiple hidden>
+            <small>Documents, spreadsheets, images, PDFs, ZIP files and more</small>
+          </div>
+          <div id="uploadProgress" class="progress-wrap view-hidden"><div class="progress-top"><span id="progressText">Preparing upload…</span><strong id="progressValue">0%</strong></div><div class="progress-track"><div id="progressBar" class="progress-bar"></div></div></div>
+          <div class="upload-bottom"><span class="muted">Files are available to authorized users in this workspace.</span><button id="syncQueue" class="btn btn-primary" type="button">Sync Pending Uploads</button></div>
+        </section>
+
+        <section class="panel-card">
+          <div class="section-head"><div><div class="eyebrow">TRANSFER LOG</div><h2>File History</h2><p class="muted">View sender, purpose, date, time, file size and format.</p></div><button id="refreshFiles" class="btn btn-light" type="button">↻ Refresh</button></div>
+          <div class="toolbar"><input id="searchFiles" type="search" placeholder="Search file name or sender…"><select id="filterType"><option value="all">All file types</option><option value="image">Images</option><option value="pdf">PDF</option><option value="document">Documents</option><option value="other">Other</option></select><select id="sortFiles"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="size">Largest first</option></select></div>
+          <div id="fileList" class="file-list"></div>
+          <div id="emptyFiles" class="empty-state"><strong>No files yet</strong><span>Uploaded files will appear here.</span></div>
+          <div id="fileListFooter" class="list-footer"></div>
+        </section>
+        <section class="panel-card password-card">
+          <div class="section-head"><div><div class="eyebrow">ACCOUNT SETTINGS</div><h2>Change Password</h2><p class="muted">Update your account password.</p></div></div>
+          <form id="userPasswordForm" class="password-form">
+            <label>Current password<input id="userCurrentPassword" type="password" required autocomplete="current-password"></label>
+            <label>New password<input id="userNewPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+            <button class="btn btn-light" type="submit">Update Password</button>
+          </form>
+        </section>
+        <footer class="footer"><span>Made By Sudip Biswas (TS Person)</span><span>S File Project</span></footer>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="previewModal" class="modal view-hidden" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <div class="modal-backdrop" data-close-preview></div>
+      <div class="modal-card"><div class="modal-head"><strong id="previewTitle">File Preview</strong><button id="closePreview" class="icon-button" type="button" aria-label="Close">×</button></div><div id="previewContent" class="preview-content"></div><div class="modal-actions"><button id="downloadPreview" class="btn btn-primary" type="button">Download File</button></div></div>
+    </div>
+  </div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

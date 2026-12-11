@@ -1,0 +1,19 @@
+S FILE PROJECT — START HERE
+
+1) Apps Script: replace Code.gs and run initializeSystem() once.
+2) Deploy the script as a Web App. Copy its /exec URL.
+3) In app.js, replace PASTE_DEPLOYED_WEB_APP_EXEC_URL_HERE with that /exec URL.
+4) Upload ONLY these frontend files to the GitHub Pages repository root:
+   index.html, styles.css, app.js, manifest.webmanifest, sw.js,
+   icon-192.png, icon-512.png
+5) Do NOT upload Code.gs to a public GitHub repository.
+6) Open the site and sign in:
+   Admin email: sudip@celebrity.com
+   Initial password: Sudip13
+7) Immediately change the administrator password in Admin Panel.
+8) Create user accounts in Admin Panel. Every user login needs admin approval
+   and a six-digit one-time code. The code is shown only in Admin Panel,
+   expires after 5 minutes, and is not emailed.
+
+Important: maximum file size is 6 MB per file in this version.
+See README_BN.md for the full Bengali setup guide and limitations.
