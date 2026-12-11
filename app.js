@@ -77,7 +77,25 @@
       };
       const onMessage = (event) => {
         const data = event && event.data;
-        if (event.source !== frame.contentWindow || !data || data.channel !== 'sfp-bridge' || data.requestId !== requestId) return;
+        if (!data || data.channel !== 'sfp-bridge' || data.requestId !== requestId) return;
+
+        // Apps Script HTMLService can deliver its response from a nested
+        // googleusercontent.com frame. In that case event.source is not the
+        // outer form iframe's WindowProxy. Accept only the exact random
+        // request nonce and either that iframe or Google's response origin.
+        let trustedGoogleOrigin = false;
+        if (event.origin === 'null') {
+          // Some sandboxed Apps Script responses have an opaque origin.
+          // The 144-bit per-request nonce above is still required.
+          trustedGoogleOrigin = true;
+        } else {
+          try {
+            const host = new URL(event.origin).hostname.toLowerCase();
+            trustedGoogleOrigin = host === 'script.google.com' || host === 'googleusercontent.com' || host.endsWith('.googleusercontent.com');
+          } catch (_) {}
+        }
+        if (event.source !== frame.contentWindow && !trustedGoogleOrigin) return;
+
         const result = data.payload;
         if (!result || result.ok !== true) finish(reject, new Error((result && result.error) || 'The request could not be completed.'));
         else finish(resolve, result);
