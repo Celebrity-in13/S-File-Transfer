@@ -84,7 +84,7 @@ function LoginScreen({ mode, setMode, onLogin, busy, error }: {
         <div className="login-footnote"><ShieldCheck size={15} /> Protected access · No public registration</div>
       </motion.div>
     </div>
-    <footer className="login-footer">© {new Date().getFullYear()} SWB Cloud <span>•</span> Made By Sudip Biswas (TS person)</footer>
+    <footer className="login-footer">© {new Date().getFullYear()} Celebrity Cloud <span>•</span> Made By Sudip Biswas (TS person)</footer>
   </div>
 }
 
@@ -292,7 +292,7 @@ export default function App() {
     setLoginBusy(false)
     setLoginError('')
     setPage('home')
-    toast(mode === 'admin' ? 'Admin access granted' : 'Welcome to SWB Cloud', 'You are now securely signed in.', 'success')
+    toast(mode === 'admin' ? 'Admin access granted' : 'Welcome to Celebrity Cloud', 'You are now securely signed in.', 'success')
   }
 
   const logout = async () => {
@@ -586,7 +586,7 @@ const adminAction = async (body: Record<string, unknown>) => {
 
         {page === 'password' && isAdmin && <div className="password-page"><div className="password-info panel-card"><div className="password-art"><div className="password-art-ring" /><div className="password-art-lock"><KeyRound size={36} /></div><span className="password-art-star star-one">✦</span><span className="password-art-star star-two">✧</span></div><div className="eyebrow">ACCESS MANAGEMENT</div><h2>One code. Shared access.</h2><p>Set the 6-digit password used by every member to enter the User Portal. Only an administrator can update this password.</p><div className="password-rules"><div><CheckCircle2 size={16} /> Exactly 6 digits</div><div><CheckCircle2 size={16} /> Numeric password only</div><div><CheckCircle2 size={16} /> No public registration</div></div></div><div className="password-form-card panel-card"><div className="password-form-icon"><KeyRound size={21} /></div><div className="eyebrow">SET USER PASSWORD</div><h2>Update access code</h2><p>Changes take effect for the shared user login immediately. Users must enter the new code the next time they sign in.</p><form onSubmit={changeUserPassword}><label className="field-label">New 6-digit password<div className="input-wrap password-input"><KeyRound size={17} /><input type="password" inputMode="numeric" autoComplete="new-password" maxLength={6} value={newUserPassword} onChange={(e) => setNewUserPassword(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="Enter 6 digits" required /></div></label><div className="pin-dots">{Array.from({ length: 6 }).map((_, i) => <span key={i} className={i < newUserPassword.length ? 'filled' : ''} />)}</div><button className="primary-button full-button" disabled={passwordBusy || newUserPassword.length !== 6}>{passwordBusy ? <><LoaderCircle className="spin" size={17} /> Updating…</> : <><ShieldCheck size={17} /> Save new password</>}</button></form><div className="password-warning"><Shield size={15} /><span>Keep the new code private. Share it only with authorised users.</span></div></div></div>}
 
-        <footer className="main-footer"><span>© {new Date().getFullYear()} SWB Cloud · Shared File Transfer</span><span>Made By <b>Sudip Biswas (TS person)</b></span></footer>
+        <footer className="main-footer"><span>© {new Date().getFullYear()} Celebrity Cloud · Shared File Transfer</span><span>Made By <b>Sudip Biswas (TS person)</b></span></footer>
       </div>
     </main>
     <AnimatePresence><PreviewModal preview={preview} close={() => setPreview(null)} download={() => preview && downloadFile(preview.file)} /></AnimatePresence>
