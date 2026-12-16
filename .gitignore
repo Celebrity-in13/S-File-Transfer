@@ -8,3 +8,4 @@ supabase/.temp/
 .vite/
 *.tsbuildinfo
 .DS_Store
+.git/
