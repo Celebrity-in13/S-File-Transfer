@@ -31,7 +31,7 @@ function cx(...parts: Array<string | false | undefined | null>) { return parts.f
 function Brand({ compact = false }: { compact?: boolean }) {
   return <div className={cx('brand', compact && 'brand-compact')}>
     <div className="brand-mark"><Cloud className="brand-cloud" size={24} strokeWidth={2.6} /><span className="brand-spark">✦</span></div>
-    {!compact && <div className="brand-copy"><strong>Celebrity<span>Cloud</span></strong><small>FILE TRANSFER PORTAL</small></div>}
+    {!compact && <div className="brand-copy"><strong>Celebrity-<span>Cloud</span></strong><small>FILE TRANSFER PORTAL</small></div>}
   </div>
 }
 
